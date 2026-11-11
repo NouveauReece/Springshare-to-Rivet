@@ -2479,29 +2479,39 @@ body .s-lc-datepicker-contrast:focus-visible {
    width: 100% !important;
 }
 
-/* availability colours -> Rivet: available = green-500, unavailable / padding = orange-500 (Rivet's "danger"), your booking = gold-400. LibCal's #14951f / #c91908 / amber are not
+/* availability colours -> Rivet: available = green-500, unavailable / closed / padding-before-and-after-a-booking (`s-lc-eq-checkout`, `s-lc-eq-r-unavailable`, `s-lc-eq-r-padding`: three
+   separate blocks that LibCal paints with one red) = orange-100 with orange-500 hatching (Rivet's "danger" family), your booking = gold-400. LibCal's #14951f / #c91908 / amber are not
    Rivet colours; the hatching on unavailable and pending cells (a gradient over the fill) is kept so the state is not carried by colour alone. */
 .fc-event.s-lc-eq-avail,
+.fc-event.s-lc-eq-period-available,
 .label-eq-avail {
    background-color: var(--rvt-color-green-500) !important;
    border-color: var(--rvt-color-white-base) !important;
 }
 
 .fc-event.s-lc-eq-checkout,
+.fc-event.s-lc-eq-r-unavailable,
+.fc-event.s-lc-eq-r-padding,
+.fc-event.s-lc-eq-period-booked,
 .label-eq-unavailable {
-   background-color: var(--rvt-color-orange-500) !important;
+   background-color: var(--rvt-color-orange-100) !important;
    border-color: var(--rvt-color-white-base) !important;
 }
 
 .fc-event.s-lc-eq-pending,
+.fc-event.s-lc-eq-period-pending,
 .label-eq-pending {
    background-color: var(--rvt-color-gold-400) !important;
    border-color: var(--rvt-color-white-base) !important;
 }
 
 /* available slots are links: hover and keyboard focus were not visible. Hover = green-600; focus = the white .125rem + blue-400 .25rem ring drawn inside the cell */
-.fc-event.s-lc-eq-avail:hover {
+.fc-event.s-lc-eq-avail:hover,
+.fc-event.s-lc-eq-avail:focus,
+.fc-event.s-lc-eq-period-available:hover,
+.fc-event.s-lc-eq-period-available:focus {
    background-color: var(--rvt-color-green-600) !important;
+   border-color: var(--rvt-color-white-base) !important;
 }
 
 .fc-event.s-lc-eq-avail:focus-visible,
@@ -2573,4 +2583,735 @@ body .fc-event:focus-visible {
 .s-lc-public .modal-body small {
    color: var(--rvt-color-black-400);
    font-size: var(--rvt-ts-14);
+}
+
+/* ---- FullCalendar grids (space availability: timeline / day / week, and the month grid on the space catalog) ---- */
+
+/* FullCalendar reads its colours from custom properties on `.fc`: grey borders #ddd, a yellow "today" column (rgba(255,220,40,.15)), a red "now" line. Rivet equivalents:
+   black-100 rules, blue-000 today, orange-500 now marker, black-000 neutral fills, blue-000 hover in list views. */
+.fc {
+   --fc-border-color: var(--rvt-color-black-100);
+   --fc-neutral-bg-color: var(--rvt-color-black-000);
+   --fc-neutral-text-color: var(--rvt-color-black-400);
+   --fc-page-bg-color: var(--rvt-color-white-base);
+   --fc-today-bg-color: var(--rvt-color-blue-000);
+   --fc-now-indicator-color: var(--rvt-color-orange-500);
+   --fc-list-event-hover-bg-color: var(--rvt-color-blue-000);
+   font-family: var(--rvt-font-base);
+}
+
+/* the slot colour blocks. State must not rely on colour alone, and LibCal draws the hatching in a per-site inline <style> (so it is missing from saved fragments and from any page that
+   doesn't carry that style): the hatching is defined here instead. Unavailable / closed / padding = a light orange block with orange-500 horizontal stripes (the majority state is kept quiet so the solid green bookable slots stand out), your booking = diagonal dark stripes, available = solid. */
+.fc-event.s-lc-eq-avail,
+.fc-event.s-lc-eq-period-available {
+   background-image: none !important;
+}
+
+.fc-event.s-lc-eq-checkout,
+.fc-event.s-lc-eq-r-unavailable,
+.fc-event.s-lc-eq-r-padding,
+.fc-event.s-lc-eq-period-booked,
+.label-eq-unavailable {
+   background-image: repeating-linear-gradient(0deg, var(--rvt-color-orange-500) 0, var(--rvt-color-orange-500) .125rem, transparent .125rem, transparent .375rem) !important;
+}
+
+.fc-event.s-lc-eq-pending,
+.fc-event.s-lc-eq-period-pending,
+.label-eq-pending {
+   background-image: repeating-linear-gradient(45deg, rgba(36, 49, 66, .45) 0, rgba(36, 49, 66, .45) .25rem, transparent .25rem, transparent .5rem) !important;
+}
+
+/* blocks that can't be booked do not look clickable */
+.fc-event.s-lc-eq-checkout,
+.fc-event.s-lc-eq-r-unavailable,
+.fc-event.s-lc-eq-r-padding {
+   cursor: not-allowed;
+}
+
+/* column / row headers: Rivet table header (black-000 fill, bold black-500) */
+.fc .fc-col-header-cell,
+.fc .fc-timeline-slot-label,
+.fc .fc-datagrid-cell-cushion {
+   color: var(--rvt-color-black-500);
+}
+
+.fc .fc-col-header-cell-cushion {
+   color: var(--rvt-color-black-500);
+   font-weight: var(--rvt-font-weight-bold);
+   text-decoration: none !important;
+}
+
+/* month grid (space catalog): date numbers are links; day cells from other months are muted */
+.fc .fc-daygrid-day-number {
+   color: var(--rvt-color-blue-500);
+   text-decoration: none !important;
+}
+
+.fc .fc-daygrid-day-number:hover {
+   color: var(--rvt-color-blue-600);
+   text-decoration: underline !important;
+}
+
+.fc .fc-day-other .fc-daygrid-day-number {
+   color: var(--rvt-color-black-300);
+}
+
+/* the room photo on the space page is a Bootstrap `.img-thumbnail` (white padding, grey frame, shadow); same plain rounded image as in the dialog */
+#s-lc-item-title-area img.img-thumbnail,
+#s-lc-item-title-area img {
+   background: transparent;
+   border: 0;
+   border-radius: var(--rvt-border-radius-lg);
+   box-shadow: none;
+   padding: 0;
+}
+
+/* ---- equipment catalog (index22, /reserve/equipment...): result cards, count, pagination, cart ---- */
+
+/* the results are Bootstrap `.row` > `.col-sm-3` columns whose cards have different heights and a clipped right edge ("Showing 37 result(s"); a grid gives equal-height rows with a
+   1.5rem gutter, and the heading and pagination span the full width. `.row`'s clearfix pseudo-elements would become grid cells, so they are removed. */
+#cat_cont {
+   column-gap: var(--rvt-spacing-md);
+   display: grid;
+   grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+   margin: 0;
+   row-gap: var(--rvt-spacing-md);
+}
+
+#cat_cont::before,
+#cat_cont::after {
+   display: none;
+}
+
+#cat_cont > [class*="col-"] {
+   float: none;
+   margin: 0;
+   padding: 0;
+   width: auto;
+}
+
+#cat_cont > .s-lc-eq-srh,
+#cat_cont > #pag {
+   grid-column: 1 / -1;
+}
+
+/* "Showing 37 result(s)": the 14px grey status line, left-aligned above the cards */
+#cat_cont .s-lc-eq-srh {
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   margin: 0;
+}
+
+#cat_cont .s-lc-eq-srh small {
+   color: var(--rvt-color-black-400);
+   float: none !important;
+   font-size: var(--rvt-ts-14);
+}
+
+/* card: .rvt-card (white, 1px black-100 border, .5rem radius; no Bootstrap shadow), photo on top, title = .rvt-card__title (1.25rem, regular), rule above the actions */
+.col-item {
+   background-color: var(--rvt-color-white-base);
+   border: 1px solid var(--rvt-color-black-100);
+   border-radius: var(--rvt-border-radius-lg);
+   box-shadow: none;
+   display: flex;
+   flex-direction: column;
+   height: 100%;
+   margin: 0;
+   overflow: hidden;
+}
+
+.col-item .photo {
+   padding: var(--rvt-spacing-sm) var(--rvt-spacing-sm) 0;
+   text-align: center;
+}
+
+.col-item .photo img {
+   border-radius: var(--rvt-border-radius-md);
+   margin: 0 auto;
+   max-height: 10rem;
+   object-fit: contain;
+   width: auto;
+}
+
+.col-item .info {
+   display: flex;
+   flex: 1 1 auto;
+   flex-direction: column;
+   padding: var(--rvt-spacing-sm);
+}
+
+.col-item .info > .row {
+   margin: 0;
+}
+
+.col-item .info > .row::before,
+.col-item .info > .row::after {
+   display: none;
+}
+
+.col-item .info .name {
+   color: var(--rvt-color-black-500);
+   float: none;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-20);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: 1.3;
+   padding: 0;
+   width: auto;
+}
+
+.col-item .info-details {
+   color: var(--rvt-color-black-400);
+   font-size: var(--rvt-ts-14);
+   padding: 0;
+}
+
+/* Availability | More details: two small secondary buttons (.rvt-button--secondary.rvt-button--small: white, 2px blue-100 border, blue-500 text, blue-000 hover, blue-100 pressed)
+   centred under a black-100 rule, pushed to the bottom of the card */
+.col-item .separator {
+   align-items: center;
+   border-top: 1px solid var(--rvt-color-black-100);
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--rvt-spacing-xs);
+   justify-content: center;
+   margin-top: auto;
+   padding-top: var(--rvt-spacing-sm);
+}
+
+.col-item .separator p {
+   border: 0 !important; /* LibCal draws a rule between the two actions on `.btn-add` */
+   flex: 1 1 8rem; /* side by side when the card is wide enough, otherwise stacked at the same width */
+   margin: 0;
+   min-width: 0;
+   padding: 0;
+}
+
+.col-item .separator a {
+   align-items: center;
+   background-color: var(--rvt-color-white-base);
+   border: .125rem solid var(--rvt-color-blue-100);
+   border-radius: var(--rvt-border-radius-md);
+   color: var(--rvt-color-blue-500);
+   display: inline-flex;
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-medium);
+   gap: var(--rvt-spacing-xs);
+   height: 1.5rem;
+   justify-content: center;
+   line-height: 1;
+   padding: 0 .375rem;
+   text-decoration: none !important;
+   white-space: nowrap;
+   width: 100%;
+}
+
+.col-item .separator a:hover {
+   background-color: var(--rvt-color-blue-000);
+   color: var(--rvt-color-blue-600);
+   text-decoration: none !important;
+}
+
+.col-item .separator a:active {
+   background-color: var(--rvt-color-blue-100);
+   border-color: var(--rvt-color-blue-200);
+}
+
+/* ---- pagination: Bootstrap 3 `ul.pagination` (li > a / span) -> .rvt-pagination (pagination/_base.scss): 2.5rem square items, no borders, black-500 numbers, hover blue-000 with a .25rem
+   blue-500 bar underneath, current page orange-000 with a .25rem crimson bar, previous / next and disabled in black-200 ---- */
+.s-lc-public ul.pagination {
+   display: flex;
+   gap: 0;
+   list-style: none;
+   margin: var(--rvt-spacing-md) 0 0;
+   padding: 0;
+}
+
+.s-lc-public ul.pagination > li {
+   display: flex;
+   float: none;
+   height: var(--rvt-spacing-xl);
+   margin: 0;
+   min-width: var(--rvt-spacing-xl);
+}
+
+.s-lc-public ul.pagination > li > a,
+.s-lc-public ul.pagination > li > span {
+   align-items: center;
+   background-color: transparent;
+   border: 0;
+   border-radius: 0;
+   color: var(--rvt-color-black-500);
+   display: inline-flex;
+   flex-grow: 1;
+   float: none;
+   font-size: var(--rvt-ts-16);
+   justify-content: center;
+   line-height: 1;
+   margin: 0;
+   padding: 0 var(--rvt-spacing-xs);
+   text-decoration: none !important;
+}
+
+.s-lc-public ul.pagination > li > a:hover,
+.s-lc-public ul.pagination > li > a:focus {
+   background-color: var(--rvt-color-blue-000);
+   box-shadow: 0 .25rem 0 var(--rvt-color-blue-500);
+   color: var(--rvt-color-blue-500);
+}
+
+.s-lc-public ul.pagination > li.active > a,
+.s-lc-public ul.pagination > li.active > a:hover,
+.s-lc-public ul.pagination > li.active > span {
+   background-color: var(--rvt-color-orange-000);
+   box-shadow: 0 .25rem 0 var(--rvt-color-crimson-500);
+   color: var(--rvt-color-black-500);
+   cursor: default;
+}
+
+.s-lc-public ul.pagination > li.disabled > a,
+.s-lc-public ul.pagination > li.disabled > span {
+   background-color: transparent;
+   box-shadow: none;
+   color: var(--rvt-color-black-200);
+   cursor: default;
+}
+
+.s-lc-public ul.pagination > li > a:focus-visible {
+   box-shadow: 0 0 0 .125rem var(--rvt-color-white-base), 0 0 0 .25rem var(--rvt-color-blue-400);
+   outline: none !important;
+}
+
+/* ---- booking details / checkout (index23): cart table, terms, buttons ---- */
+
+/* Remove / Remove All delete something from the cart: secondary destructive (.rvt-button--danger-secondary) like Logout */
+.s-lc-eq-remove-single,
+#s-lc-eq-remove-all,
+.s-lc-public .btn.s-lc-eq-remove-single {
+   background-color: var(--rvt-color-white-base) !important;
+   background-image: none !important;
+   border: .125rem solid var(--rvt-color-orange-100) !important;
+   color: var(--rvt-color-orange-500) !important;
+}
+
+.s-lc-eq-remove-single:hover,
+#s-lc-eq-remove-all:hover {
+   background-color: var(--rvt-color-orange-000) !important;
+   color: var(--rvt-color-orange-600) !important;
+}
+
+.s-lc-eq-remove-single:active,
+#s-lc-eq-remove-all:active {
+   background-color: var(--rvt-color-orange-100) !important;
+   border-color: var(--rvt-color-orange-200) !important;
+}
+
+body .s-lc-eq-remove-single:focus-visible,
+body #s-lc-eq-remove-all:focus-visible {
+   box-shadow: 0 0 0 .125rem var(--rvt-color-white-base), 0 0 0 .25rem var(--rvt-color-orange-400) !important;
+   outline: none !important;
+}
+
+/* "Logout" on this page: `a#s-lc-eq-auth-lobtn.btn.btn-default.s-lc-eq-auth-logoutbtn` -> the same secondary destructive style */
+.s-lc-eq-auth-logoutbtn,
+.s-lc-public .btn.s-lc-eq-auth-logoutbtn {
+   background-color: var(--rvt-color-white-base) !important;
+   background-image: none !important;
+   border: .125rem solid var(--rvt-color-orange-100) !important;
+   color: var(--rvt-color-orange-500) !important;
+}
+
+.s-lc-eq-auth-logoutbtn:hover {
+   background-color: var(--rvt-color-orange-000) !important;
+   color: var(--rvt-color-orange-600) !important;
+}
+
+.s-lc-eq-auth-logoutbtn:active {
+   background-color: var(--rvt-color-orange-100) !important;
+   border-color: var(--rvt-color-orange-200) !important;
+}
+
+body .s-lc-eq-auth-logoutbtn:focus-visible {
+   box-shadow: 0 0 0 .125rem var(--rvt-color-white-base), 0 0 0 .25rem var(--rvt-color-orange-400) !important;
+   outline: none !important;
+}
+
+/* Continue is the primary action; "Add Another Booking" is a link styled as a button and both were primary: the second is secondary */
+/* !important: buttons.css forces `.btn.btn-primary { background-color: blue-500 !important }` */
+#s-lc-eq-tc-buts a.btn.btn-primary {
+   background-color: var(--rvt-color-white-base) !important;
+   border-color: var(--rvt-color-blue-100) !important;
+   color: var(--rvt-color-blue-500) !important;
+}
+
+#s-lc-eq-tc-buts a.btn.btn-primary:hover {
+   background-color: var(--rvt-color-blue-000) !important;
+   border-color: var(--rvt-color-blue-100) !important;
+   color: var(--rvt-color-blue-600) !important;
+}
+
+#s-lc-eq-tc-buts a.btn.btn-primary:active {
+   background-color: var(--rvt-color-blue-100) !important;
+   border-color: var(--rvt-color-blue-200) !important;
+}
+
+#s-lc-eq-tc-buts .btn {
+   margin: 0 var(--rvt-spacing-xs) 0 0;
+}
+
+/* terms & conditions: Bootstrap's grey (#f5f5f5) well with an underlined title -> a Rivet bordered panel, a 1.25rem regular title, body text at 16px (the pasted content hard-codes
+   14px spans) and Rivet's gold-100 for the highlighted sentence (#ffffe0) */
+.s-lc-eq-co-terms {
+   background-color: var(--rvt-color-white-base);
+   border: 1px solid var(--rvt-color-black-100);
+   border-radius: var(--rvt-border-radius-md);
+   box-shadow: none;
+   margin: var(--rvt-spacing-md) 0;
+   padding: var(--rvt-spacing-md);
+}
+
+.s-lc-eq-co-terms h3 {
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-20);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: 1.3;
+   margin: 0 0 var(--rvt-spacing-sm);
+   text-decoration: none;
+}
+
+.s-lc-eq-co-terms h3 u {
+   text-decoration: none;
+}
+
+.s-lc-eq-co-terms [style*="font-size"] {
+   font-size: inherit !important;
+}
+
+.s-lc-eq-co-terms [style*="background-color"] {
+   background-color: var(--rvt-color-gold-100) !important;
+}
+
+.s-lc-eq-co-terms ul {
+   margin: 0;
+   padding-left: var(--rvt-spacing-md);
+}
+
+.s-lc-eq-co-terms li + li {
+   margin-top: var(--rvt-spacing-xs);
+}
+
+/* form help line above the booking form, and the logged-in name / e-mail rows (`p.form-control-static`) */
+.s-lc-booking-form-help {
+   color: var(--rvt-color-black-400);
+   font-size: var(--rvt-ts-14);
+   margin-bottom: var(--rvt-spacing-md);
+}
+
+.s-lc-public .form-horizontal .form-control-static {
+   margin: 0;
+   min-height: 0;
+   padding: 0;
+}
+
+/* catalog polish: the action links keep their icon next to the label on one line (14px, no wrapping inside a half-card), and the cart sits in one bordered panel instead of a panel inside Bootstrap's grey one */
+.col-item .separator a .fa {
+   font-size: .875rem;
+}
+
+
+.col-item .separator a .fa {
+   color: inherit !important; /* LibCal colours these glyphs black */
+   flex: none;
+   height: .875rem;
+   width: .875rem;
+}
+
+/* ---- searches match the other Rivet searches (.rvt-input-group): 2.5rem text input + the appended *primary* Search button (white-on-blue-500, blue-600 hover, blue-700 pressed); the LibCal
+   sidebar / catalog searches had a secondary (outlined) button ---- */
+.s-lc-public .input-group-btn .btn,
+.s-lc-public .input-group-btn .btn.btn-default {
+   background-color: var(--rvt-color-blue-500) !important;
+   border: .125rem solid var(--rvt-color-blue-500) !important;
+   color: var(--rvt-color-white-base) !important;
+   font-size: var(--rvt-ts-16);
+   height: var(--rvt-spacing-xl);
+   padding: 0 .625rem;
+}
+
+.s-lc-public .input-group-btn .btn:hover,
+.s-lc-public .input-group-btn .btn.btn-default:hover {
+   background-color: var(--rvt-color-blue-600) !important;
+   border-color: var(--rvt-color-blue-600) !important;
+}
+
+.s-lc-public .input-group-btn .btn:active,
+.s-lc-public .input-group-btn .btn.btn-default:active {
+   background-color: var(--rvt-color-blue-700) !important;
+   border-color: var(--rvt-color-blue-700) !important;
+}
+
+.s-lc-public .input-group .form-control {
+   height: var(--rvt-spacing-xl);
+}
+
+/* equipment catalog search (`.form-group > input#s-lc-eq-search + button#s-lc-eq-searchbtn`, no `.input-group` wrapper): the same joined Rivet input group with the primary button */
+.form-inline > .form-group-sm:has(> #s-lc-eq-search) {
+   align-items: stretch;
+   display: flex;
+}
+
+#s-lc-eq-search {
+   border-bottom-right-radius: 0;
+   border-top-right-radius: 0;
+   flex: 1 1 auto;
+   height: var(--rvt-spacing-xl);
+   min-width: 0;
+   width: 1%;
+   z-index: 100;
+}
+
+#s-lc-eq-search:focus {
+   z-index: 300;
+}
+
+#s-lc-eq-searchbtn,
+.s-lc-public #s-lc-eq-searchbtn.btn {
+   background-color: var(--rvt-color-blue-500) !important;
+   border: .125rem solid var(--rvt-color-blue-500) !important;
+   border-bottom-left-radius: 0;
+   border-top-left-radius: 0;
+   color: var(--rvt-color-white-base) !important;
+   flex: none;
+   font-size: var(--rvt-ts-16);
+   height: var(--rvt-spacing-xl);
+   margin: 0 0 0 -1px;
+   padding: 0 .625rem;
+   z-index: 200;
+}
+
+#s-lc-eq-searchbtn:hover {
+   background-color: var(--rvt-color-blue-600) !important;
+   border-color: var(--rvt-color-blue-600) !important;
+}
+
+#s-lc-eq-searchbtn:active {
+   background-color: var(--rvt-color-blue-700) !important;
+   border-color: var(--rvt-color-blue-700) !important;
+}
+
+
+/* ---- catalog top bar (index22): Location / Category / Search / cart on one baseline ----
+   The search group has no label, so with the default `align-items: stretch` its input sat at the top of the row while the two selects sat under their labels; the grid now aligns every
+   control to the bottom of the row (selects and search box share one baseline, the labels hang above). The cart is a float to the right: LibCal gives it a grey (#f8f8f8) box with a #888
+   border and puts a second bordered pseudo-button ("0 items in cart") inside it. The outer box is dropped and the inner one becomes a Rivet *disabled* secondary button (black-000 fill,
+   black-300 border, black-400 text, 2.5rem tall, not-allowed cursor), pushed down by the label row so it lines up with the controls. */
+.form-inline:has(> .form-group-sm) {
+   align-items: end;
+}
+
+#s-lc-eq-cart-cont {
+   background: transparent;
+   border: 0;
+   box-shadow: none;
+   margin: 2.0625rem 0 var(--rvt-spacing-sm) var(--rvt-spacing-md);
+   min-width: 0;
+   padding: 0;
+   text-align: right;
+}
+
+#s-lc-eq-cart-cont .cart {
+   background: transparent;
+   border: 0;
+   box-shadow: none;
+   display: block;
+   padding: 0;
+}
+
+#s-lc-eq-cart-cont .eq-emtpycart {
+   align-items: center;
+   background-color: var(--rvt-color-black-000);
+   border: .125rem solid var(--rvt-color-black-300);
+   border-radius: var(--rvt-border-radius-md);
+   color: var(--rvt-color-black-400);
+   cursor: not-allowed;
+   display: inline-flex;
+   font-size: var(--rvt-ts-16);
+   font-weight: var(--rvt-font-weight-medium);
+   gap: var(--rvt-spacing-xs);
+   height: var(--rvt-spacing-xl);
+   line-height: 1.1;
+   padding: 0 .75rem;
+   white-space: nowrap;
+}
+
+#s-lc-eq-cart-cont .eq-emtpycart .fa {
+   color: inherit;
+   font-size: 1rem;
+}
+
+/* a cart with items is a link: the same shape as a secondary button */
+#s-lc-eq-cart-cont .cart a {
+   align-items: center;
+   background-color: var(--rvt-color-white-base);
+   border: .125rem solid var(--rvt-color-blue-100);
+   border-radius: var(--rvt-border-radius-md);
+   color: var(--rvt-color-blue-500);
+   display: inline-flex;
+   font-weight: var(--rvt-font-weight-medium);
+   gap: var(--rvt-spacing-xs);
+   height: var(--rvt-spacing-xl);
+   padding: 0 .75rem;
+   text-decoration: none !important;
+}
+
+#s-lc-eq-cart-cont .cart a:hover {
+   background-color: var(--rvt-color-blue-000);
+   color: var(--rvt-color-blue-600);
+}
+
+/* Bootstrap's `hidden-sm` hides the Location / Category labels between 768px and 991px, so there is no label row for the cart to clear there */
+@media screen and (min-width: 768px) and (max-width: 991.98px) {
+   #s-lc-eq-cart-cont {
+      margin-top: 0;
+   }
+}
+
+/* phones: the cart no longer floats beside the first control (it was clipped at the right edge); it sits above the filters, and the search button keeps its natural width so the input fills the row
+   (LibCal stretches the button to 100% on small screens, which squeezed the input to a sliver) */
+@media screen and (max-width: 767.98px) {
+   #s-lc-eq-cart-cont {
+      float: none !important;
+      margin: 0 0 var(--rvt-spacing-sm);
+      text-align: left;
+   }
+
+   #s-lc-eq-searchbtn,
+   .s-lc-public #s-lc-eq-searchbtn.btn {
+      width: auto !important;
+   }
+
+   .form-inline > .form-group-sm > #s-lc-eq-search {
+      width: 1% !important;
+   }
+}
+
+/* "All additional items must have a starting time of ..." under the availability grid: LibCal's dark `.label` pill with dark text (unreadable) -> .rvt-alert--info (blue-000, blue-500 left rule, #00385f text) */
+#restrictTimeNote.label.label-eq-filtered {
+   background-color: var(--rvt-color-blue-000) !important;
+   border: 0;
+   border-left: .25rem solid var(--rvt-color-blue-500);
+   border-radius: var(--rvt-border-radius-md);
+   color: #00385f !important;
+   display: block;
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: var(--rvt-line-height-base);
+   margin: var(--rvt-spacing-sm) auto;
+   max-width: 40rem;
+   padding: var(--rvt-spacing-xs) var(--rvt-spacing-sm);
+   text-align: left;
+   white-space: normal;
+}
+
+/* checkout cart: LibCal nests a padded `.container` in a `.row` (-15px / +24px), which pushes the table 9px right of the page content */
+.s-lc-setup-info > .row.container {
+   padding-left: 15px;
+   padding-right: 15px;
+}
+
+/* ---- cart link in the catalog's top bar: LibCal paints the cart glyph white (it sits on a coloured button there); on the secondary-button cart it takes the button's blue ---- */
+#s-lc-eq-cart-cont .cart a .fa,
+#s-lc-eq-cart-cont .cart a:hover .fa {
+   color: inherit !important;
+}
+
+/* ---- booking confirmation (Rivet confirmation page layout, rivet.iu.edu/layouts/preview/confirmation-page/): a single narrow column that opens with the green success panel
+   (green-000 fill, green border, .5rem radius: a circled check, a centred 32px medium green-500 heading, an 18px green-500 message), then the details as bordered cards, then the actions.
+   The title and message are sibling elements, so each is one half of the panel. ---- */
+#s-lc-public-page-content > .col-md-12:has(> .s-lc-eq-success-title) {
+   float: none;
+   margin: 0 auto;
+   max-width: 48rem;
+}
+
+.s-lc-eq-success-title,
+.s-lc-eq-booking-status-msg {
+   background-color: var(--rvt-color-green-000);
+   border: 1px solid var(--rvt-color-green-500);
+   color: var(--rvt-color-green-500);
+   margin: 0;
+   padding-left: var(--rvt-spacing-xl);
+   padding-right: var(--rvt-spacing-xl);
+   text-align: center;
+}
+
+.s-lc-eq-success-title {
+   border-bottom: 0;
+   border-radius: var(--rvt-border-radius-lg) var(--rvt-border-radius-lg) 0 0;
+   font-size: var(--rvt-ts-32);
+   font-weight: var(--rvt-font-weight-medium);
+   padding-top: var(--rvt-spacing-xl);
+}
+
+.s-lc-eq-booking-status-msg {
+   border-top: 0;
+   border-radius: 0 0 var(--rvt-border-radius-lg) var(--rvt-border-radius-lg);
+   font-size: var(--rvt-ts-18);
+   padding-bottom: var(--rvt-spacing-xl);
+   padding-top: var(--rvt-spacing-sm);
+}
+
+/* the circled check above the heading: green-100 disc, `check` icon in green-500 */
+.s-lc-eq-success-title .fa {
+   align-items: center;
+   background-color: var(--rvt-color-green-100);
+   border-radius: 50%;
+   color: var(--rvt-color-green-500);
+   display: flex;
+   font-size: 1.5rem;
+   height: 4rem;
+   justify-content: center;
+   line-height: 1;
+   margin: 0 auto var(--rvt-spacing-md);
+   width: 4rem;
+}
+
+.s-lc-eq-success-title .fa::before {
+   background-color: currentColor;
+   content: "";
+   display: block;
+   height: 1em;
+   -webkit-mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="m14.914 4-9.47 9.47L1.09 8.393 2.608 7.09l2.948 3.44L13.5 2.585 14.914 4Z"/></svg>') center / contain no-repeat;
+   mask: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="m14.914 4-9.47 9.47L1.09 8.393 2.608 7.09l2.948 3.44L13.5 2.585 14.914 4Z"/></svg>') center / contain no-repeat;
+   width: 1em;
+}
+
+/* details: one bordered card per section */
+.s-lc-eq-success-section {
+   background-color: var(--rvt-color-white-base);
+   border: 1px solid var(--rvt-color-black-100);
+   border-radius: var(--rvt-border-radius-lg);
+   box-shadow: none;
+   margin-top: var(--rvt-spacing-lg);
+   padding: var(--rvt-spacing-md) var(--rvt-spacing-lg);
+}
+
+.s-lc-eq-success-section h2 {
+   border: 0;
+   font-size: var(--rvt-ts-23);
+   font-weight: var(--rvt-font-weight-regular);
+   margin: 0 0 var(--rvt-spacing-sm);
+   padding: 0;
+}
+
+#s-lc-eq-success-buttons {
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--rvt-spacing-sm);
+   margin: var(--rvt-spacing-lg) 0 var(--rvt-spacing-xl);
+}
+
+.s-lc-eq-success-section dt {
+   font-weight: var(--rvt-font-weight-bold);
 }

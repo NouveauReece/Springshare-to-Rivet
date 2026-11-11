@@ -1,12 +1,13 @@
 // Resolves the @import tree of style-overrides/new-overrides.css (including Rivet's rivet.css from node_modules)
 // into a single stylesheet string. Used by bookmarklet.js and serve.js. No dependencies.
 const fs = require('fs');
+const { scopeOutAdminChrome } = require('./scope-admin');
 const path = require('path');
 
 const ENTRY = path.join(__dirname, '..', 'style-overrides', 'new-overrides.css');
 const IMPORT_RE = /@import\s+(?:url\(\s*)?["']?([^"')]+?)["']?\s*\)?\s*;/g;
 
-function bundle(file = ENTRY, seen = new Set()) {
+function inlineImports(file = ENTRY, seen = new Set()) {
   const abs = path.resolve(file);
   if (seen.has(abs)) return '';
   seen.add(abs);
@@ -14,7 +15,7 @@ function bundle(file = ENTRY, seen = new Set()) {
   return css.replace(IMPORT_RE, (match, target) => {
     if (/^(https?:)?\/\//.test(target)) return match; // remote imports are left for the browser
     return `/* ${path.relative(process.cwd(), path.resolve(path.dirname(abs), target))} */\n` +
-      bundle(path.resolve(path.dirname(abs), target), seen) + '\n';
+      inlineImports(path.resolve(path.dirname(abs), target), seen) + '\n';
   });
 }
 
@@ -28,4 +29,11 @@ function minify(css) {
     .trim();
 }
 
-module.exports = { bundle, minify, ENTRY };
+// The bundle used by the bookmarklet and the dev server: the imports inlined, then scoped so the LibGuides editor chrome is left alone
+// (see scope-admin.js). Pass { scope: false } for the plain concatenation.
+function bundle(opts = {}) {
+  const css = inlineImports();
+  return opts.scope === false ? css : scopeOutAdminChrome(css);
+}
+
+module.exports = { bundle, inlineImports, minify, ENTRY };

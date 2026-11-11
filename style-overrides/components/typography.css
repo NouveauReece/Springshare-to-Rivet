@@ -172,3 +172,8 @@ kbd {
   margin-bottom: var(--rvt-spacing-xs);
   margin-top: var(--rvt-spacing-md);
 }
+/* h3 headings inside a LibGuides box (`.s-lib-box-content h3`: sub-headings in rich text, link-list group headings) are bold, so they read as headings next to 16px body text */
+.s-lib-box-content h3,
+.s-lib-box h3 {
+   font-weight: var(--rvt-font-weight-bold);
+}

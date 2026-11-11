@@ -1,0 +1,194 @@
+/* Icons: Font Awesome 4 glyphs and Springshare's PNG access icons -> real Rivet icons (rivet-icons 3.0.1, https://rivet.iu.edu/icons/).
+   The glyphs / images are replaced in CSS only, so the markup (and the screen-reader text on the images) stays. Each Rivet icon is a 16px SVG with `fill="currentColor"`; used as a
+   CSS mask on a `currentColor` box it takes the colour of the surrounding text, like an inline `<svg fill="currentColor">`. */
+
+/* .fa-external-link / .fa-external-link-square -> `link-external`; .fa-info-circle -> `info-circle`; .fa-edit -> `pencil`; .fa-eye -> `eye` (the "last updated" and "visits" meta on guide rows) */
+.fa.fa-external-link,
+.fa.fa-external-link-square,
+.fa.fa-info-circle,
+.fa.fa-edit,
+.fa.fa-eye {
+   background-color: currentColor;
+   display: inline-block;
+   font-family: inherit;
+   font-size: inherit;
+   height: 1em;
+   line-height: 1;
+   -webkit-mask-position: center;
+   mask-position: center;
+   -webkit-mask-repeat: no-repeat;
+   mask-repeat: no-repeat;
+   -webkit-mask-size: contain;
+   mask-size: contain;
+   vertical-align: -.125em;
+   width: 1em;
+}
+
+.fa.fa-external-link::before,
+.fa.fa-external-link-square::before,
+.fa.fa-info-circle::before,
+.fa.fa-edit::before,
+.fa.fa-eye::before {
+   content: none;
+}
+
+.fa.fa-external-link,
+.fa.fa-external-link-square {
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M15 1H9v2h2.586l-3 3L10 7.414l3-3V7h2V1Z"/><path d="M7 3H1v12h12V9h-2v4H3V5h4V3Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M15 1H9v2h2.586l-3 3L10 7.414l3-3V7h2V1Z"/><path d="M7 3H1v12h12V9h-2v4H3V5h4V3Z"/></svg>');
+}
+
+.fa.fa-info-circle {
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9 7v5H7V7h2ZM8 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9 7v5H7V7h2ZM8 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z"/></svg>');
+}
+
+.fa.fa-edit {
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M15.353 2.938 13.06.646a1.5 1.5 0 0 0-2.122 0L1 10.586v4.359h4.413l9.937-9.882a1.5 1.5 0 0 0 .003-2.125Zm-4.439.562L12 2.414l1.584 1.584-1.089 1.083-1.58-1.581ZM9.5 4.914l1.577 1.577-6.49 6.454H3v-1.53l6.5-6.5Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M15.353 2.938 13.06.646a1.5 1.5 0 0 0-2.122 0L1 10.586v4.359h4.413l9.937-9.882a1.5 1.5 0 0 0 .003-2.125Zm-4.439.562L12 2.414l1.584 1.584-1.089 1.083-1.58-1.581ZM9.5 4.914l1.577 1.577-6.49 6.454H3v-1.53l6.5-6.5Z"/></svg>');
+}
+
+.fa.fa-eye {
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="m15.356 7.478.027.051.235.471-.236.47-.026.052a12.804 12.804 0 0 1-.464.794 14 14 0 0 1-1.399 1.853C12.303 12.492 10.427 14 8 14c-2.427 0-4.302-1.508-5.493-2.831A14 14 0 0 1 .644 8.522a5.45 5.45 0 0 1-.027-.051L.382 8l.235-.47a5.45 5.45 0 0 1 .125-.232 13.998 13.998 0 0 1 1.765-2.467C3.697 3.508 5.573 2 8 2c2.427 0 4.302 1.508 5.493 2.831a13.999 13.999 0 0 1 1.863 2.647Zm-12.558.768c.276.436.68 1.013 1.195 1.585C5.053 11.008 6.427 12 8 12c1.573 0 2.948-.992 4.007-2.169A11.992 11.992 0 0 0 13.354 8a11.992 11.992 0 0 0-1.347-1.831C10.947 4.992 9.573 4 8 4c-1.573 0-2.948.992-4.007 2.169A11.999 11.999 0 0 0 2.646 8c.045.075.096.157.152.246Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="m15.356 7.478.027.051.235.471-.236.47-.026.052a12.804 12.804 0 0 1-.464.794 14 14 0 0 1-1.399 1.853C12.303 12.492 10.427 14 8 14c-2.427 0-4.302-1.508-5.493-2.831A14 14 0 0 1 .644 8.522a5.45 5.45 0 0 1-.027-.051L.382 8l.235-.47a5.45 5.45 0 0 1 .125-.232 13.998 13.998 0 0 1 1.765-2.467C3.697 3.508 5.573 2 8 2c2.427 0 4.302 1.508 5.493 2.831a13.999 13.999 0 0 1 1.863 2.647Zm-12.558.768c.276.436.68 1.013 1.195 1.585C5.053 11.008 6.427 12 8 12c1.573 0 2.948-.992 4.007-2.169A11.992 11.992 0 0 0 13.354 8a11.992 11.992 0 0 0-1.347-1.831C10.947 4.992 9.573 4 8 4c-1.573 0-2.948.992-4.007 2.169A11.999 11.999 0 0 0 2.646 8c.045.075.096.157.152.246Z"/></svg>');
+}
+
+/* Font Awesome's size helpers keep working: fa-lg = 1.33em */
+.fa.fa-info-circle.fa-lg,
+.fa.fa-external-link.fa-lg {
+   font-size: 1.3333em;
+}
+
+/* ---- access icons (`.s-lg-icons > ul > li > img.s-lg-icon`): two PNGs from Springshare's icon store -> `.rvt-badge.rvt-badge--secondary` (white, 2px black-100 border, 12px medium, pill; one step smaller than the standard 14px badge so it sits quietly next to a title)
+   with the Rivet icon and a word:
+     lock-closed-solid.png  "Resource available to authorized IU Bloomington users"  ->  [lock-closed] via IU Login
+     globe-solid.png        "Resource available without restriction"                  ->  [globe] public
+   The <li> becomes the badge; the image stays in the page, visually hidden, so its alt text is still announced. ---- */
+.s-lg-icons li:has(> img.s-lg-icon[alt^="Resource available to authorized"]),
+.s-lg-icons li:has(> img.s-lg-icon[alt="Resource available without restriction"]) {
+   align-items: center;
+   background-color: var(--rvt-color-white-base);
+   border: .125rem solid var(--rvt-color-black-100);
+   border-radius: 999rem;
+   color: var(--rvt-color-black-500);
+   display: inline-flex !important;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-12);
+   font-weight: var(--rvt-font-weight-medium);
+   gap: .1875rem;
+   letter-spacing: .02rem;
+   line-height: 1;
+   padding: .125rem .375rem !important;
+   white-space: nowrap;
+}
+
+.s-lg-icons li > img.s-lg-icon[alt^="Resource available to authorized"],
+.s-lg-icons li > img.s-lg-icon[alt="Resource available without restriction"] {
+   border: 0;
+   clip: rect(0 0 0 0);
+   height: 1px !important;
+   margin: -1px !important;
+   overflow: hidden;
+   padding: 0;
+   position: absolute;
+   width: 1px !important;
+}
+
+.s-lg-icons li:has(> img.s-lg-icon[alt^="Resource available to authorized"])::before,
+.s-lg-icons li:has(> img.s-lg-icon[alt="Resource available without restriction"])::before {
+   background-color: currentColor;
+   content: "";
+   flex: none;
+   height: .75rem;
+   -webkit-mask-position: center;
+   mask-position: center;
+   -webkit-mask-repeat: no-repeat;
+   mask-repeat: no-repeat;
+   -webkit-mask-size: contain;
+   mask-size: contain;
+   width: .75rem;
+}
+
+.s-lg-icons li:has(> img.s-lg-icon[alt^="Resource available to authorized"])::before {
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9 10a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1Z"/><path d="M7 0a3 3 0 0 0-3 3v2a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2V3a3 3 0 0 0-3-3H7Zm3 5H6V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2Zm-6 9V7h8v7H4Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9 10a1 1 0 1 0-2 0v1a1 1 0 1 0 2 0v-1Z"/><path d="M7 0a3 3 0 0 0-3 3v2a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2V3a3 3 0 0 0-3-3H7Zm3 5H6V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2Zm-6 9V7h8v7H4Z"/></svg>');
+}
+
+.s-lg-icons li:has(> img.s-lg-icon[alt="Resource available without restriction"])::before {
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm4.17-1a16.97 16.97 0 0 1 .624-3.67l.14-.488A6.005 6.005 0 0 0 2.083 7H4.17Zm0 2H2.083a6.005 6.005 0 0 0 2.85 4.159l-.139-.489A17 17 0 0 1 4.17 9Zm3.07 4.952a6.059 6.059 0 0 0 1.52 0l.523-1.831c.292-1.023.473-2.07.543-3.121H6.174c.07 1.052.251 2.098.543 3.12l.524 1.832ZM6.175 7h3.652a15 15 0 0 0-.543-3.12L8.76 2.048a6.057 6.057 0 0 0-1.518 0l-.524 1.831A15 15 0 0 0 6.174 7Zm5.032 5.67-.14.489A6.005 6.005 0 0 0 13.917 9H11.83a17.004 17.004 0 0 1-.624 3.67Zm0-9.34c.343 1.202.551 2.433.624 3.67h2.087a6.005 6.005 0 0 0-2.85-4.158l.139.488Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm4.17-1a16.97 16.97 0 0 1 .624-3.67l.14-.488A6.005 6.005 0 0 0 2.083 7H4.17Zm0 2H2.083a6.005 6.005 0 0 0 2.85 4.159l-.139-.489A17 17 0 0 1 4.17 9Zm3.07 4.952a6.059 6.059 0 0 0 1.52 0l.523-1.831c.292-1.023.473-2.07.543-3.121H6.174c.07 1.052.251 2.098.543 3.12l.524 1.832ZM6.175 7h3.652a15 15 0 0 0-.543-3.12L8.76 2.048a6.057 6.057 0 0 0-1.518 0l-.524 1.831A15 15 0 0 0 6.174 7Zm5.032 5.67-.14.489A6.005 6.005 0 0 0 13.917 9H11.83a17.004 17.004 0 0 1-.624 3.67Zm0-9.34c.343 1.202.551 2.433.624 3.67h2.087a6.005 6.005 0 0 0-2.85-4.158l.139.488Z"/></svg>');
+}
+
+.s-lg-icons li:has(> img.s-lg-icon[alt^="Resource available to authorized"])::after {
+   content: "via IU Login";
+}
+
+.s-lg-icons li:has(> img.s-lg-icon[alt="Resource available without restriction"])::after {
+   content: "public";
+}
+
+
+/* Equipment catalog (LibCal): .fa-clock-o -> `clock`, .fa-list -> `list`, .fa-shopping-cart -> `shopping-cart` */
+.fa.fa-clock-o,
+.fa.fa-list,
+.fa.fa-shopping-cart {
+   background-color: currentColor;
+   display: inline-block;
+   font-family: inherit;
+   font-size: inherit;
+   height: 1em;
+   line-height: 1;
+   -webkit-mask-position: center;
+   mask-position: center;
+   -webkit-mask-repeat: no-repeat;
+   mask-repeat: no-repeat;
+   -webkit-mask-size: contain;
+   mask-size: contain;
+   vertical-align: -.125em;
+   width: 1em;
+}
+
+.fa.fa-clock-o::before,
+.fa.fa-list::before,
+.fa.fa-shopping-cart::before {
+   content: none;
+}
+
+.fa.fa-clock-o {
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9 7.586V4H7v4.414l2.5 2.5L10.914 9.5 9 7.586Z"/><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0ZM2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9 7.586V4H7v4.414l2.5 2.5L10.914 9.5 9 7.586Z"/><path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0ZM2 8a6 6 0 1 1 12 0A6 6 0 0 1 2 8Z"/></svg>');
+}
+
+.fa.fa-list {
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M1 3a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm3 1h11V2H4v2Zm11 5H4V7h11v2ZM1 8a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm14 6H4v-2h11v2ZM1 13a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M1 3a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm3 1h11V2H4v2Zm11 5H4V7h11v2ZM1 8a1 1 0 1 0 2 0 1 1 0 0 0-2 0Zm14 6H4v-2h11v2ZM1 13a1 1 0 1 0 2 0 1 1 0 0 0-2 0Z"/></svg>');
+}
+
+.fa.fa-shopping-cart {
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 2h2.117l.845 6.755-.24.358C1.616 10.775 2.807 13 4.803 13H14v-2H4.803a.5.5 0 0 1-.416-.777L4.535 10H14.82l1.16-5.804a1 1 0 0 0-.738-1.166L3.123 0H0v2Zm13.832 2.739L13.18 8H4.883l-.71-5.676 9.66 2.415ZM5 15a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm8 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M0 2h2.117l.845 6.755-.24.358C1.616 10.775 2.807 13 4.803 13H14v-2H4.803a.5.5 0 0 1-.416-.777L4.535 10H14.82l1.16-5.804a1 1 0 0 0-.738-1.166L3.123 0H0v2Zm13.832 2.739L13.18 8H4.883l-.71-5.676 9.66 2.415ZM5 15a1 1 0 1 1-2 0 1 1 0 0 1 2 0Zm8 0a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>');
+}
+
+/* Checkout cart: .fa-trash-o (Remove / Remove All) -> `trash` */
+.fa.fa-trash-o {
+   background-color: currentColor;
+   display: inline-block;
+   font-family: inherit;
+   font-size: inherit;
+   height: 1em;
+   line-height: 1;
+   -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M7 7v5h2V7H7Z"/><path d="M11 0H5v3H0v2h1.165l1.553 8.537A3 3 0 0 0 5.669 16h4.662a3 3 0 0 0 2.952-2.463L14.835 5H16V3h-5V0ZM9 3H7V2h2v1ZM4.685 13.179 3.198 5h9.604l-1.487 8.179a1 1 0 0 1-.984.821H5.669a1 1 0 0 1-.984-.821Z"/></svg>');
+   mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M7 7v5h2V7H7Z"/><path d="M11 0H5v3H0v2h1.165l1.553 8.537A3 3 0 0 0 5.669 16h4.662a3 3 0 0 0 2.952-2.463L14.835 5H16V3h-5V0ZM9 3H7V2h2v1ZM4.685 13.179 3.198 5h9.604l-1.487 8.179a1 1 0 0 1-.984.821H5.669a1 1 0 0 1-.984-.821Z"/></svg>');
+   -webkit-mask-position: center;
+   mask-position: center;
+   -webkit-mask-repeat: no-repeat;
+   mask-repeat: no-repeat;
+   -webkit-mask-size: contain;
+   mask-size: contain;
+   vertical-align: -.125em;
+   width: 1em;
+}
+
+.fa.fa-trash-o::before {
+   content: none;
+}

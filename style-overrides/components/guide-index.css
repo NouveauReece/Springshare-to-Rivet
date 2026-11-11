@@ -318,3 +318,322 @@ body #s-lg-hp-nav .s-lg-index-nav-btn>.btn[aria-selected="true"]:focus-visible {
 .s-lib-box-idx-guide-list .s-lg-gmeta .pad-left-med {
    padding-left: 0;
 }
+/* ---- subject page results (index18: Guides / Databases tabs; each result is `.s-lib-box-idx-guide-list`): the same Rivet eyebrow as the link-list cards, generated text again.
+   Database results carry `.s-lg-az-result-description`; the rows in the Guides tab are guides. ---- */
+.s-lib-box-idx-guide-list .s-lib-box-content::before {
+   color: var(--rvt-color-crimson-500);
+   display: block;
+   font-size: var(--rvt-ts-14);
+   line-height: var(--rvt-line-height-base);
+}
+
+#s-lg-sb-guides .s-lib-box-idx-guide-list .s-lib-box-content::before {
+   content: "Guide";
+}
+
+.s-lib-box-idx-guide-list:has(.s-lg-az-result-description) .s-lib-box-content::before {
+   content: "Database";
+}
+
+/* database result: access icon on the right like the guide meta, description as the card's grey body text under the title */
+.s-lib-box-idx-guide-list .s-lg-az-result-badges {
+   float: none !important;
+   margin-left: auto;
+}
+
+.s-lib-box-idx-guide-list .s-lg-az-result-description {
+   color: var(--rvt-color-black-400);
+   font-size: var(--rvt-ts-16);
+   margin-top: var(--rvt-spacing-xs);
+}
+
+.s-lib-box-idx-guide-list .s-lg-az-result-description p {
+   margin: 0;
+}
+
+/* "Showing 16 Guides": the page's own `h2.muted { font-size: 18px; font-weight: 500 }` -> the 14px black-400 status line used above the other results */
+#s-lg-sb-cols h2.muted {
+   color: var(--rvt-color-black-400);
+   font-size: var(--rvt-ts-16);
+   font-weight: var(--rvt-font-weight-regular);
+   margin: 0 0 var(--rvt-spacing-sm);
+}
+
+/* ---- subject page layout fixes (index18) ---- */
+
+/* each result is a two-column grid: eyebrow on its own first row, then the title (left) and its meta (updated date + visits for a guide, the access icon for a database) on the right of
+   the same row, then the description. Before, the meta came first in the markup and stacked above the title, and the "Showing N Guides" heading's float (`.pull-left`) made the first
+   row wrap around it. */
+#s-lg-sb-content-guides > .pull-left,
+#s-lg-sb-content-databases > .pull-left {
+   float: none;
+}
+
+.s-lib-box-idx-guide-list .s-lib-box-content {
+   align-items: baseline;
+   column-gap: var(--rvt-spacing-md);
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.s-lib-box-idx-guide-list .s-lib-box-content::before {
+   grid-column: 1 / -1;
+   grid-row: 1;
+}
+
+.s-lib-box-idx-guide-list .s-lib-box-content > .s-lg-gtitle {
+   grid-column: 1;
+   grid-row: 2;
+}
+
+.s-lib-box-idx-guide-list .s-lib-box-content > .s-lg-gmeta,
+.s-lib-box-idx-guide-list .s-lib-box-content > .s-lg-az-result-badges {
+   grid-column: 2;
+   grid-row: 2;
+   margin-left: 0;
+}
+
+.s-lib-box-idx-guide-list .s-lib-box-content > .s-lg-az-result-description,
+.s-lib-box-idx-guide-list .s-lib-box-content > :not(.s-lg-gtitle):not(.s-lg-gmeta):not(.s-lg-az-result-badges) {
+   grid-column: 1 / -1;
+}
+
+/* the same title size for guides and databases (database titles had no `.bold` and rendered 14px bold) */
+.s-lib-box-idx-guide-list .s-lg-gtitle a {
+   font-size: var(--rvt-ts-16);
+   font-weight: var(--rvt-font-weight-medium);
+}
+
+/* "more..." under a database description: left-aligned under the text, like the link-list disclosure */
+.s-lib-box-idx-guide-list .s-lg-label-moreinfo {
+   margin-top: var(--rvt-spacing-xs);
+}
+
+/* ---- Guides / Databases tabs (`#s-lg-sb-cols > ul.nav-tabs`, Bootstrap 3 markup: li.active > a, no `.nav-link`): Rivet tabs as in tabs.css; the selected tab has the orange-000 fill and a .25rem blue-500 bar ---- */
+#s-lg-sb-cols .nav-tabs {
+   border: 0;
+   border-bottom: 1px solid var(--rvt-color-black-100);
+   display: flex;
+   flex-wrap: wrap;
+   list-style: none;
+   margin: 0 0 var(--rvt-spacing-md);
+   padding: 0;
+}
+
+#s-lg-sb-cols .nav-tabs > li {
+   float: none;
+   margin: 0;
+}
+
+#s-lg-sb-cols .nav-tabs > li > a {
+   background: transparent;
+   border: 0;
+   border-radius: 0;
+   color: var(--rvt-color-black-500);
+   display: block;
+   line-height: 1;
+   padding: var(--rvt-spacing-sm) var(--rvt-spacing-md);
+   position: relative;
+   text-decoration: none !important;
+}
+
+#s-lg-sb-cols .nav-tabs > li > a:hover {
+   background-color: var(--rvt-color-blue-000);
+   color: var(--rvt-color-blue-500);
+}
+
+#s-lg-sb-cols .nav-tabs > li > a:hover::after,
+#s-lg-sb-cols .nav-tabs > li.active > a::after {
+   background-color: var(--rvt-color-blue-500);
+   bottom: 0;
+   content: "";
+   display: block;
+   height: .25rem;
+   left: 0;
+   position: absolute;
+   width: 100%;
+}
+
+#s-lg-sb-cols .nav-tabs > li.active > a,
+#s-lg-sb-cols .nav-tabs > li.active > a:hover {
+   background-color: var(--rvt-color-orange-000);
+   color: var(--rvt-color-black-500);
+}
+
+/* ---- result rows as cards (Rivet card: white, 1px black-100 border, .5rem radius, 1.5rem padding, 1.5rem between cards), replacing the flat rows with a bottom rule ---- */
+.s-lib-box.s-lib-box-idx-guide-list {
+   background-color: var(--rvt-color-white-base);
+   border: 1px solid var(--rvt-color-black-100);
+   border-radius: var(--rvt-border-radius-lg);
+   margin: 0 0 var(--rvt-spacing-md);
+   padding: var(--rvt-spacing-md);
+}
+
+.s-lib-box-idx-guide-list .s-lib-box-content {
+   padding: 0;
+}
+
+/* ---- "Search within guides" in the subject page's sidebar (`.input-append > form`: input, then a full-width `btn-info` button underneath): the same joined Rivet input group as the other
+   searches - 2.5rem text input with its right corners squared, the primary Search button appended with a -1px overlap ---- */
+.input-append form {
+   align-items: stretch;
+   display: flex;
+   flex-wrap: nowrap;
+   position: relative;
+}
+
+.input-append form .form-control {
+   border-bottom-right-radius: 0;
+   border-top-right-radius: 0;
+   flex: 1 1 auto;
+   min-width: 0;
+   width: 1%;
+   z-index: 100;
+}
+
+.input-append form .form-control:focus {
+   z-index: 300;
+}
+
+.input-append form .btn,
+.input-append form .btn.btn-info {
+   background-color: var(--rvt-color-blue-500) !important;
+   border: .125rem solid var(--rvt-color-blue-500) !important;
+   border-bottom-left-radius: 0;
+   border-top-left-radius: 0;
+   color: var(--rvt-color-white-base) !important;
+   flex: none;
+   font-size: var(--rvt-ts-16);
+   font-weight: var(--rvt-font-weight-medium);
+   height: var(--rvt-spacing-xl);
+   margin: 0 0 0 -1px !important;
+   padding: 0 .625rem;
+   white-space: nowrap;
+   z-index: 200;
+}
+
+.input-append form .btn:hover {
+   background-color: var(--rvt-color-blue-600) !important;
+   border-color: var(--rvt-color-blue-600) !important;
+}
+
+.input-append form .btn:active {
+   background-color: var(--rvt-color-blue-700) !important;
+   border-color: var(--rvt-color-blue-700) !important;
+}
+
+/* ---- subject picker bar on the subject page (index18: `#s-lg-sb-search-bar > nav.navbar.bg-light.border.rounded`: "90 SUBJECTS", a select, a small "Go") -> the same bar as the type
+   switcher / search bar on the guide index (#s-lg-hp-nav): black-000 panel, 1px black-100 border, .25rem radius, 1rem padding; the count is a Rivet badge (black-100 pill, like the "156"
+   next to "Course Guides"), the label is 16px black-500, the select is a 2.5rem Rivet select, and "Go" is the appended primary button of a joined input group, the same size as "Search". ---- */
+#s-lg-sb-search-bar .navbar {
+   background-color: var(--rvt-color-black-000) !important;
+   border: 1px solid var(--rvt-color-black-100) !important;
+   border-radius: var(--rvt-border-radius-md) !important;
+   margin: 0 0 var(--rvt-spacing-md) !important;
+   padding: var(--rvt-spacing-sm) !important;
+}
+
+#s-lg-sb-search-bar .navbar > .container-fluid {
+   align-items: center;
+   column-gap: var(--rvt-spacing-sm);
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: flex-start;
+   padding: 0;
+}
+
+#s-lg-sb-label.navbar-brand {
+   align-items: center;
+   color: var(--rvt-color-black-500);
+   display: flex;
+   font-size: var(--rvt-ts-16);
+   gap: var(--rvt-spacing-xs);
+   margin: 0;
+   padding: 0;
+}
+
+#s-lg-sb-label #s-lg-sb-count {
+   background-color: var(--rvt-color-black-100) !important;
+   border: .125rem solid var(--rvt-color-black-100);
+   border-radius: 999rem;
+   color: var(--rvt-color-black-500) !important;
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-medium);
+   letter-spacing: .02rem;
+   line-height: 1;
+   margin: 0 !important;
+   padding: .1875rem .5rem;
+}
+
+/* the markup says "SUBJECTS": lower-cased, then the first letter is capitalised ("Subjects") */
+#s-lg-sb-label #s-lg-sb-label-text {
+   color: var(--rvt-color-black-500);
+   display: inline-block;
+   font-weight: var(--rvt-font-weight-regular);
+   text-transform: lowercase;
+}
+
+#s-lg-sb-label #s-lg-sb-label-text::first-letter {
+   text-transform: uppercase;
+}
+
+/* mobile toggle for the collapsed form: Rivet's circular `.rvt-global-toggle` (2rem, black-200 border), as on the search results bar */
+#s-lg-sb-search-bar .navbar-toggler {
+   border: .125rem solid var(--rvt-color-black-200);
+   border-radius: var(--rvt-border-radius-circle);
+   height: var(--rvt-spacing-lg);
+   padding: 0;
+   width: var(--rvt-spacing-lg);
+}
+
+@media (max-width: 47.9875em) {
+   #s-lg-sb-search-bar .navbar-toggler {
+      align-items: center;
+      display: inline-flex;
+      justify-content: center;
+      margin-left: auto;
+   }
+}
+
+#s-lg-sb-search-bar .navbar-collapse {
+   flex-basis: auto;
+   flex-grow: 1;
+}
+
+#s-lg-sb-search-bar .navbar-collapse form {
+   margin: 0 !important;
+}
+
+#s-lg-sb-search-bar .navbar-collapse form > .row {
+   --bs-gutter-x: 0;
+   --bs-gutter-y: 0;
+   align-items: stretch;
+   flex-wrap: nowrap;
+   margin: 0;
+}
+
+#s-lg-sb-search-bar .navbar-collapse form > .row > [class*="col"] {
+   padding: 0;
+}
+
+#s-lg-sb-search-bar .form-select {
+   border-bottom-right-radius: 0;
+   border-top-right-radius: 0;
+   min-width: 18rem;
+   z-index: 100;
+}
+
+#s-lg-sb-search-bar .form-select:focus {
+   z-index: 300;
+}
+
+#s-lg-sb-search-bar .btn.btn-primary {
+   border-bottom-left-radius: 0;
+   border-top-left-radius: 0;
+   font-size: var(--rvt-ts-16);
+   font-weight: var(--rvt-font-weight-medium);
+   height: var(--rvt-spacing-xl);
+   margin-left: -1px;
+   padding: 0 .625rem;
+   z-index: 200;
+}

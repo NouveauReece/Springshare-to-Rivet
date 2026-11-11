@@ -17,9 +17,12 @@
 
 /* li = card. `float`/`width`: Springshare's `li { float: left }` */
 .s-lib-box-content .s-lg-link-list > li {
+   background-color: var(--rvt-color-white-base);
+   border: 0;
+   border-radius: var(--rvt-border-radius-lg);
    float: none;
    margin: 0;
-   padding: 0;
+   padding: var(--rvt-spacing-xs);
    position: relative;
    width: auto;
 }
@@ -64,7 +67,7 @@
    padding: var(--rvt-spacing-xs);
    position: absolute;
    right: var(--rvt-spacing-xs);
-   top: 0;
+   top: var(--rvt-spacing-xs);
    transition: all 0.2s ease;
 }
 
@@ -77,6 +80,11 @@
 .s-lib-box-content .s-lg-link-list > li > div:not(.s-lg-book),
 .s-lib-box-content .s-lg-link-list .s-lg-book-props {
    padding-right: var(--rvt-spacing-xl);
+}
+
+/* links and databases have no cover, but their text lines up with the book text (cover width + the 1.5rem gap) so the three kinds of card read as one list */
+.s-lib-box-content .s-lg-link-list > li > div:not(.s-lg-book) {
+   padding-left: calc(var(--card-cover-width) + var(--rvt-spacing-md));
 }
 
 /* __content: black-100 rule, 1.5rem above and below it, black-400 text */
@@ -116,9 +124,9 @@
 
 .s-lib-box-content .s-lg-link-list .s-lg-book-cover {
    display: block;
-   left: 0;
+   left: var(--rvt-spacing-xs);
    position: absolute;
-   top: 0;
+   top: var(--rvt-spacing-xs);
    width: var(--card-cover-width);
 }
 
@@ -177,7 +185,8 @@
 
 /* Rivet: below 30em a horizontal card stacks (image above the body) */
 @media screen and (max-width: 30em) {
-   .s-lib-box-content .s-lg-link-list .s-lg-book-props {
+   .s-lib-box-content .s-lg-link-list .s-lg-book-props,
+   .s-lib-box-content .s-lg-link-list > li > div:not(.s-lg-book) {
       min-height: 0;
       padding-left: 0;
    }
@@ -186,4 +195,35 @@
       margin-bottom: var(--rvt-spacing-sm);
       position: static;
    }
+}
+
+/* ---- eyebrow (.rvt-card__eyebrow: crimson, 14px, above the title) saying what kind of resource a card is. The markup has no such element and can't change, so it is generated text on
+   the card's body. The kind comes from LibGuides' own tracking id on the title link (`_st_type_id`: 2 = link, 3 = book, 16 = database), which every item carries; items of any other type
+   get no eyebrow instead of a wrong one. Databases and links: the item's wrapper `div`; books: `.s-lg-book-props` (so the label sits beside the cover, not above it). ---- */
+.s-lib-box-content .s-lg-link-list > li > div:not(.s-lg-book)::before,
+.s-lib-box-content .s-lg-link-list .s-lg-book-props::before {
+   color: var(--rvt-color-crimson-500);
+   display: block;
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: var(--rvt-line-height-base);
+   text-decoration: none;
+}
+
+.s-lib-box-content .s-lg-link-list > li:has(a[onclick*="_st_type_id: '16'"]) > div:not(.s-lg-book)::before {
+   content: "Database";
+}
+
+.s-lib-box-content .s-lg-link-list > li:has(a[onclick*="_st_type_id: '2'"]) > div:not(.s-lg-book)::before {
+   content: "Link";
+}
+
+.s-lib-box-content .s-lg-link-list > li:has(a[onclick*="_st_type_id: '3'"]) .s-lg-book-props::before,
+.s-lib-box-content .s-lg-link-list .s-lg-book:has(a[onclick*="_st_type_id: '3'"]) .s-lg-book-props::before {
+   content: "Book";
+}
+
+/* a book is also recognised by its own markup, in case the tracking id is missing */
+.s-lib-box-content .s-lg-link-list .s-lg-book .s-lg-book-props::before {
+   content: "Book";
 }
