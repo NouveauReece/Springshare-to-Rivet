@@ -1,0 +1,293 @@
+/* iu.libguides.com header (Bootstrap 3, the University Library's Drupal theme): header#navbar becomes the Rivet header bar
+   (sites/_shared/lockup.css). The IU branding strip (#branding-bar: trident + "Indiana University Indianapolis") is folded into the
+   lockup; "University Library" (.navbar-brand) becomes the lockup link. On the right: the utility links (Today's Hours, Get Help,
+   Other Libraries) in a small row above the main menu, which loses its black bar. The site's own script still opens the menus. */
+header#navbar {
+   align-items: center;
+   column-gap: var(--rvt-spacing-lg);
+   display: grid;
+   grid-template-areas:
+      "brand util"
+      "brand menu";
+   grid-template-columns: auto minmax(0, 1fr);
+   row-gap: var(--rvt-spacing-xs);
+}
+
+/* Bootstrap 3 clearfix pseudo-elements would become grid items */
+header#navbar::before,
+header#navbar::after,
+header#navbar #top-navbar-header::before,
+header#navbar #top-navbar-header::after {
+   content: none;
+}
+
+header#navbar #branding-bar {
+   display: none;
+}
+
+header#navbar #top-navbar-header {
+   display: contents;
+}
+
+header#navbar .region-navigation {
+   grid-area: brand;
+}
+
+header#navbar #top-navbar-header .navbar-brand {
+   --campus-title: "University Library";
+   --campus-subtitle: "Indiana University Indianapolis";
+   margin: 0 !important;            /* inline style="margin-top:10px" */
+}
+
+/* ---- utility links: Today's Hours / Get Help / Other Libraries, 14px, right-aligned (they float right in reverse DOM order) ---- */
+header#navbar #top-navbar-header > div:not(.region) {
+   align-items: center;
+   display: flex;
+   flex-direction: row-reverse;
+   gap: var(--rvt-spacing-md);
+   grid-area: util;
+}
+
+header#navbar .navbar-links {
+   color: var(--rvt-color-black-500);
+   float: none !important;
+   font-size: var(--rvt-ts-14);
+   line-height: 1.5;
+   margin: 0 !important;            /* inline style="margin-top:30px" */
+   padding: 0;
+   position: relative;
+}
+
+header#navbar .navbar-links :is(b, b a, .ul-hours-label) {
+   font-weight: var(--rvt-font-weight-regular) !important;
+}
+
+header#navbar .navbar-links a,
+header#navbar .navbar-links #hours_today {
+   color: var(--rvt-color-black-500) !important;
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   text-decoration: none !important;
+}
+
+header#navbar .navbar-links #hours_today {
+   color: var(--rvt-color-black-400) !important;
+}
+
+header#navbar .navbar-links a:is(:hover, :focus-visible, .open) {
+   background: transparent !important;
+   color: var(--rvt-color-blue-500) !important;
+   outline: .125rem solid var(--rvt-color-blue-400);
+   outline-offset: .125rem;
+}
+
+/* "Other Libraries" menu -> Rivet dropdown, right-aligned under its link */
+header#navbar #other-libraries-drop {
+   background-color: var(--rvt-color-white-base) !important;
+   border: 0 !important;
+   border-radius: var(--rvt-border-radius-md);
+   box-shadow: 0 .25rem .5rem rgba(36, 49, 66, .16) !important;
+   left: auto;
+   margin-top: var(--rvt-spacing-xs);
+   min-width: 12.5rem;
+   padding: var(--rvt-spacing-xs) 0;
+   position: absolute;
+   right: 0;
+   top: 100%;
+   z-index: 1000;
+}
+
+header#navbar #other-libraries-drop ul {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+}
+
+header#navbar #other-libraries-drop li {
+   border: 0 !important;
+   margin: 0;
+}
+
+header#navbar #other-libraries-drop li > a {
+   background: transparent !important;
+   color: var(--rvt-color-black-500) !important;
+   display: block;
+   font-size: var(--rvt-ts-14);
+   outline: none;
+   padding: .375rem var(--rvt-spacing-sm);
+   text-decoration: none !important;
+   white-space: nowrap;
+}
+
+header#navbar #other-libraries-drop li > a:is(:hover, :focus-visible) {
+   background-color: var(--rvt-color-blue-000) !important;
+   color: var(--rvt-color-blue-500) !important;
+   outline: none;
+}
+
+/* ---- main menu (RESEARCH, INSTRUCTION, ...): no black bar; right-aligned 14px items 1rem apart, like the
+   guides.libraries.indiana.edu header menu. The labels are uppercase in the markup. ---- */
+header#navbar #navbar-collapse {
+   background: transparent !important;
+   border: 0;
+   box-shadow: none;
+   grid-area: menu;
+   margin: 0;
+   padding: 0;
+}
+
+header#navbar #navbar-collapse ul.navbar-nav {
+   align-items: center;
+   background: transparent !important;
+   border-radius: 0;
+   display: flex;
+   flex-wrap: wrap;
+   float: none;
+   gap: var(--rvt-spacing-xs) var(--rvt-spacing-md);
+   justify-content: flex-end;
+   margin: 0;
+   padding: 0;
+}
+
+header#navbar #navbar-collapse ul.navbar-nav::before,
+header#navbar #navbar-collapse ul.navbar-nav::after {
+   content: none;
+}
+
+header#navbar #navbar-collapse ul.navbar-nav > li {
+   background: transparent !important;
+   border: 0 !important;
+   border-radius: 0 !important;
+   box-shadow: none !important;
+   float: none;
+   margin: 0 !important;
+   position: relative;
+}
+
+header#navbar #navbar-collapse .navbar-text {
+   background: transparent !important;
+   color: var(--rvt-color-black-500) !important;
+   cursor: pointer;
+   display: inline-flex;
+   align-items: center;
+   float: none;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: 1.5;
+   margin: 0;
+   padding: 0;
+}
+
+header#navbar #navbar-collapse :is(.navbar-text:hover, li.open > .navbar-text) {
+   color: var(--rvt-color-blue-500) !important;
+   outline: .125rem solid var(--rvt-color-blue-400);
+   outline-offset: .125rem;
+}
+
+/* carets -> Rivet's chevron-down at 10px */
+header#navbar .caret {
+   background: currentColor;
+   border: 0;
+   height: .625rem;
+   margin-left: .25rem;
+   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12.1.6 4.7l1.4-1.4 6 6 6-6 1.4 1.4L8 12.1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+   vertical-align: middle;
+   width: .625rem;
+}
+
+/* menu dropdowns -> Rivet dropdown */
+header#navbar #navbar-collapse .dropdown-menu {
+   background-color: var(--rvt-color-white-base) !important;
+   border: 0 !important;
+   border-radius: var(--rvt-border-radius-md);
+   box-shadow: 0 .25rem .5rem rgba(36, 49, 66, .16) !important;
+   left: 0;
+   margin-top: var(--rvt-spacing-xs);
+   min-width: 12.5rem;
+   padding: var(--rvt-spacing-xs) 0;
+   right: auto;
+   top: 100%;
+   z-index: 1000;
+}
+
+header#navbar #navbar-collapse ul.navbar-nav > li:last-child > .dropdown-menu {
+   left: auto;
+   right: 0;
+}
+
+header#navbar #navbar-collapse .dropdown-menu > li {
+   border: 0 !important;
+}
+
+header#navbar #navbar-collapse .dropdown-menu > li > a {
+   background: transparent !important;
+   color: var(--rvt-color-black-500) !important;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-14);
+   padding: .375rem var(--rvt-spacing-sm);
+   text-decoration: none !important;
+   white-space: nowrap;
+}
+
+header#navbar #navbar-collapse .dropdown-menu > li > a:is(:hover, :focus) {
+   background-color: var(--rvt-color-blue-000) !important;
+   color: var(--rvt-color-blue-500) !important;
+}
+
+header#navbar #navbar-collapse .dropdown-menu > li > a:focus-visible {
+   box-shadow: inset 0 0 0 .125rem var(--rvt-color-blue-500);
+   outline: none;
+}
+
+/* ---- small screens: the Bootstrap 3 toggle (three .icon-bar spans) as Rivet's 2.5rem menu toggle; the opened menu stacks below ---- */
+header#navbar .navbar-toggle {
+   background: transparent !important;
+   border: 0;
+   border-radius: var(--rvt-border-radius-md);
+   grid-area: toggle;
+   margin: 0;
+   padding: .75rem .625rem;
+}
+
+header#navbar .navbar-toggle .icon-bar {
+   background-color: var(--rvt-color-black-500) !important;
+   height: 2px;
+   width: 1.25rem;
+}
+
+@media screen and (max-width: 47.99em) {
+   header#navbar {
+      grid-template-areas:
+         "brand toggle"
+         "util util"
+         "menu menu";
+      grid-template-columns: minmax(0, 1fr) auto;
+   }
+
+   header#navbar #top-navbar-header > div:not(.region) {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+   }
+
+   header#navbar #navbar-collapse ul.navbar-nav {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0;
+   }
+
+   header#navbar #navbar-collapse ul.navbar-nav > li {
+      border-top: 1px solid var(--rvt-color-black-100) !important;
+   }
+
+   header#navbar #navbar-collapse .navbar-text {
+      display: flex;
+      padding: .5rem 0 .5rem .25rem;
+   }
+
+   header#navbar #navbar-collapse .dropdown-menu {
+      box-shadow: none !important;
+      margin-top: 0;
+      position: static;
+   }
+}

@@ -1,0 +1,140 @@
+/* iu.libguides.com footer (footer.footer: the University Library's #ul-footer columns, then the IU Indianapolis #iu-footer strip) as
+   the guides.libraries.indiana.edu footer (components/footer.css): a full-width crimson band; the library's three columns as
+   `.rvt-footer-resources` (white 14px links, underlined on hover), then `.rvt-footer-base` (a 25% white rule, the white trident
+   and the legal links, 1rem above and below). Content stays inside the 86.25rem header width. */
+footer.footer:has(#ul-footer) {
+   background-color: var(--rvt-color-crimson-500);
+   border: 0;
+   color: var(--rvt-color-white-base);
+   margin: var(--rvt-spacing-xl) 0 0;
+   max-width: none;
+   padding: var(--rvt-spacing-lg) max(var(--rvt-spacing-md), calc((100% - 86.25rem) / 2 + var(--rvt-spacing-md))) 0;
+   width: 100%;
+}
+
+footer.footer:has(#ul-footer) a {
+   color: var(--rvt-color-white-base) !important;
+   text-decoration: none !important;
+}
+
+footer.footer:has(#ul-footer) a:hover {
+   text-decoration: underline !important;
+}
+
+footer.footer:has(#ul-footer) a:focus-visible {
+   outline-color: var(--rvt-color-white-base) !important;
+}
+
+/* ---- the library's columns ---- */
+#ul-footer {
+   background: transparent !important;
+   column-gap: var(--rvt-spacing-lg);
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+   margin: 0;
+   padding: var(--rvt-spacing-xs) 0 var(--rvt-spacing-xl);
+   width: auto;
+}
+
+#ul-footer .footer-column {
+   background: transparent !important;
+   border: 0 !important;
+   color: var(--rvt-color-white-base);
+   float: none;
+   font-size: var(--rvt-ts-14);
+   margin: 0;
+   padding: 0;
+   width: auto;
+}
+
+#ul-footer .footer-column p {
+   margin: 0 0 var(--rvt-spacing-sm);
+}
+
+/* "University Library": the column heading (Rivet's footer heading: 18px bold) */
+#ul-footer #footer-column-1 > p:first-child a {
+   font-size: var(--rvt-ts-18);
+   font-weight: var(--rvt-font-weight-bold);
+}
+
+#ul-footer .footer-column ul {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+}
+
+#ul-footer .footer-column li {
+   margin: 0 0 var(--rvt-spacing-xs);
+}
+
+/* the donate "window" mark is a grey outline drawing; on crimson it reads as white */
+#ul-footer #footer-donate {
+   align-items: center;
+   display: flex;
+}
+
+#ul-footer #footer-donate img {
+   filter: brightness(0) invert(1);
+   height: 1.5rem;
+   margin-right: var(--rvt-spacing-xs);
+   vertical-align: middle;
+   width: auto;
+}
+
+/* social icons (inline white SVGs): Rivet's footer social row is left-aligned, 1rem apart */
+#ul-footer #footer-column-3 > p[style] {
+   padding-left: 0 !important;
+}
+
+/* ---- IU Indianapolis strip -> .rvt-footer-base ---- */
+#iu-footer {
+   background: transparent !important;
+   color: var(--rvt-color-white-base);
+   margin: 0;
+   padding: 0;
+}
+
+#iu-footer > .row {
+   align-items: center;
+   border-top: 1px solid rgba(255, 255, 255, .25);
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--rvt-spacing-xs) var(--rvt-spacing-sm);
+   justify-content: flex-end;
+   margin: 0;
+   max-width: none !important;        /* the theme: 1200px */
+   padding: var(--rvt-spacing-sm) 0;
+}
+
+#iu-footer > .row::before,
+#iu-footer > .row::after {
+   content: none;
+}
+
+#iu-footer .signature,
+#iu-footer .copyright {
+   color: var(--rvt-color-white-base) !important;
+   float: none;
+   font-size: var(--rvt-ts-14);
+   margin: 0;
+   text-align: right;
+}
+
+/* the IU signature (a dark wordmark background) -> Rivet's white trident, 24px */
+#iu-footer .signature-link {
+   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 34'%3E%3Cpath fill='%23ffffff' d='M18 4.5V7h2v14h-4V2.5h2V0H9v2.5h2V21H7V7h2V4.5H0V7h2v16.6L5.5 27H11v4H9v3h9v-3h-2v-4h5.7l3.3-3.4V7h2V4.5h-9z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+   display: block;
+   height: 1.5rem !important;
+   margin: 0;
+   width: 1.25rem !important;
+}
+
+@media screen and (max-width: 47.99em) {
+   #iu-footer > .row {
+      justify-content: center;
+   }
+
+   #iu-footer .copyright {
+      text-align: center;
+   }
+}

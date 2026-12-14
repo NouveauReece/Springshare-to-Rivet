@@ -1,0 +1,352 @@
+/* Campus LibGuides homepages (index.php): the layout of the guides.libraries.indiana.edu homepage rebuilt on Springshare's default
+   homepage template, which every campus site uses. The guides.libraries.indiana.edu template is custom (the search sits in the tab bar,
+   #col2 is nested inside a full-width #col1) and part of its layout comes from its own rivet-custom-lb-az.css, which the campus sites
+   don't load. Component styling (tabs, list rows, side boxes) is shared from components/guide-index.css.
+
+   Scope: the default template has #col2 as a direct child of #s-lg-index-cols; the guides.libraries.indiana.edu template doesn't, so
+   none of this touches it. Two template generations are in use: Bootstrap 5 (east, southeast, kokomo) and Bootstrap 3
+   (indianapolis, law); the BS3-only fixes say so. */
+
+/* BS3 `.container` has fixed widths per breakpoint (1170px at 1200px+); let components/layout.css's 78.75rem max-width apply */
+:is(#s-lib-public-header, #s-lib-public-nav, #s-lib-public-main, #s-lib-footer-public).container {
+   width: auto;
+}
+
+/* Page header block: 35px under the site header and 20px above the content, as on guides.libraries.indiana.edu */
+body:has(#s-lg-index-cols > #col2) #s-lib-public-header {
+   margin-bottom: 1.25rem;
+   margin-top: 2.1875rem;
+   padding-bottom: 0;
+   padding-top: 0;
+}
+
+body:has(#s-lg-index-cols > #col2) #s-lib-public-header-desc {
+   color: var(--rvt-color-black-500);
+   font-size: var(--rvt-ts-14);
+   margin: 0;
+}
+
+/* ---- columns: tab bar and the "Showing N Guides / Display" row span the page; the list and the side column (a third of the width,
+   2.5rem gap) start below them side by side. #col1 is flattened so its parts can be placed. ---- */
+#s-lg-index-cols:has(> #col2) {
+   column-gap: 2.5rem;
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) 33.3333%;
+   margin: 0;
+}
+
+#s-lg-index-cols:has(> #col2) > :is(#col1, #col2) {
+   float: none;
+   margin: 0;
+   max-width: none;
+   padding: 0;
+   width: auto;
+}
+
+#s-lg-index-cols:has(> #col2) > #col1,
+#s-lg-index-cols:has(> #col2) > #col1 > .clearfix {
+   display: contents;
+}
+
+#s-lg-index-cols:has(> #col2) > #col1 > :not(#s-lg-index-list),
+#s-lg-index-cols:has(> #col2) > #col1 > .clearfix > * {
+   grid-column: 1 / -1;
+}
+
+#s-lg-index-cols:has(> #col2) #s-lg-index-list {
+   grid-column: 1;
+}
+
+#s-lg-index-cols:has(> #col2) > #col2 {
+   grid-column: 2;
+}
+
+@media screen and (max-width: 47.99em) {
+   #s-lg-index-cols:has(> #col2) {
+      grid-template-columns: minmax(0, 1fr);
+   }
+
+   #s-lg-index-cols:has(> #col2) > #col2 {
+      grid-column: 1;
+      margin-top: var(--rvt-spacing-lg);
+   }
+}
+
+/* ---- tab bar: the tabs and the search on one row, like #search-guides on guides.libraries.indiana.edu (the default template puts the
+   search in a second grey row, #s-lg-hp-nav-bottom) ---- */
+#s-lg-hp-nav:has(#s-lg-hp-nav-bottom) {
+   margin-bottom: var(--rvt-spacing-md) !important;   /* BS5 template: .mb-3 is !important */
+}
+
+#s-lg-hp-nav > ul:has(> #s-lg-hp-nav-bottom) {
+   align-items: center;
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--rvt-spacing-xs) var(--rvt-spacing-md);
+   list-style: none;
+   margin: 0;
+   padding: .625rem;                /* guides.libraries.indiana.edu: the tab row's <li> has 10px padding */
+}
+
+#s-lg-hp-nav > ul:has(> #s-lg-hp-nav-bottom) > li {
+   margin: 0;
+   padding: 0;
+}
+
+#s-lg-hp-nav > ul:has(> #s-lg-hp-nav-bottom) .nav-pills {
+   margin: 0 !important;            /* BS5 template: .mb-3 */
+}
+
+#s-lg-hp-nav #s-lg-hp-nav-bottom {
+   background: transparent;
+   border: 0;
+   margin-left: auto;
+}
+
+#s-lg-hp-nav-bottom .clearfix::after {
+   content: none;
+}
+
+#s-lg-hp-nav-bottom form {
+   align-items: center;
+   display: flex;
+   float: none !important;          /* BS3 .pull-right */
+   justify-content: flex-end;
+   margin: 0;
+}
+
+#s-lg-hp-nav-bottom form > span {
+   color: var(--rvt-color-black-500);
+   font-size: var(--rvt-ts-14);
+   margin-right: var(--rvt-spacing-xs);
+}
+
+#s-lg-hp-nav-bottom .form-group {
+   margin: 0;
+}
+
+#s-lg-hp-nav-bottom .input-group {
+   display: flex;
+   flex-wrap: nowrap;
+   width: auto;
+}
+
+#s-lg-hp-nav-bottom .input-group-btn {
+   display: flex;
+   width: auto;
+}
+
+#s-lg-hp-nav-bottom .form-control {
+   background-color: var(--rvt-color-white-base);
+   border-bottom-right-radius: 0;
+   border-top-right-radius: 0;
+   float: none;
+   width: 12.25rem;
+}
+
+#s-lg-hp-nav-bottom .btn {
+   background-color: var(--rvt-color-blue-500);
+   border: .125rem solid var(--rvt-color-blue-500) !important;
+   border-bottom-left-radius: 0;
+   border-top-left-radius: 0;
+   color: var(--rvt-color-white-base);
+   font-weight: var(--rvt-font-weight-bold);
+   margin-left: -1px;
+   text-decoration: none !important;   /* indianapolis: the theme underlines buttons */
+}
+
+#s-lg-hp-nav-bottom .btn:hover {
+   background-color: var(--rvt-color-blue-600);
+   border-color: var(--rvt-color-blue-600) !important;
+   color: var(--rvt-color-white-base);
+}
+
+#s-lg-hp-nav-bottom .btn:active {
+   background-color: var(--rvt-color-blue-700);
+   border-color: var(--rvt-color-blue-700) !important;
+}
+
+/* The campus sites have five tabs (By Group, By Owner); components/guide-index.css rounds the 4th, which is the last on
+   guides.libraries.indiana.edu. Round the real last one instead. */
+#s-lg-hp-nav .s-lg-index-nav-btn:nth-child(4):has(+ .s-lg-index-nav-btn) > .btn {
+   border-bottom-right-radius: 0;
+   border-top-right-radius: 0;
+}
+
+#s-lg-hp-nav .s-lg-index-nav-btn:last-child > .btn {
+   border-bottom-right-radius: var(--rvt-border-radius-md);
+   border-top-right-radius: var(--rvt-border-radius-md);
+}
+
+/* ---- "Showing N Guides" / Display row ---- */
+#s-lg-list-controls {
+   margin-bottom: 0 !important;
+}
+
+/* BS3 (law, indianapolis): .pull-left / .pull-right floats and a bold `label`. Springshare's script shows and hides the row with an
+   inline `display`, so the flex layout needs !important and skips the hidden state. */
+#s-lg-guide-list-controls:has(> .pull-left):not([style*="none"]) {
+   display: flex !important;
+}
+
+#s-lg-guide-list-controls:has(> .pull-left) {
+   align-items: center;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   margin-bottom: var(--rvt-spacing-md);
+}
+
+#s-lg-guide-list-controls:has(> .pull-left)::before,
+#s-lg-guide-list-controls:has(> .pull-left)::after {
+   content: none;
+}
+
+#s-lg-guide-list-controls > :is(.pull-left, .pull-right) {
+   float: none !important;
+}
+
+#s-lg-guide-list-controls #s-lg-index-list-header {
+   margin-bottom: 0 !important;
+   margin-top: 0;
+}
+
+#form-group-s-lg-guide-order.form-inline .form-group,
+#form-group-s-lg-guide-order.form-inline {
+   align-items: center;
+   display: flex;
+   gap: var(--rvt-spacing-xs);
+}
+
+#form-group-s-lg-guide-order.form-inline label {
+   color: var(--rvt-color-black-500);
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   margin: 0;
+}
+
+#form-group-s-lg-guide-order.form-inline .form-control {
+   width: auto;
+}
+
+#form-group-s-lg-guide-order.form-inline .btn {
+   background-color: var(--rvt-color-blue-500);
+   border: .125rem solid var(--rvt-color-blue-500);
+   color: var(--rvt-color-white-base);
+   font-weight: var(--rvt-font-weight-bold);
+}
+
+#form-group-s-lg-guide-order.form-inline .btn:hover {
+   background-color: var(--rvt-color-blue-600);
+   border-color: var(--rvt-color-blue-600);
+}
+
+/* ---- BS3 (law, indianapolis): By Subject / By Group / By Type / By Owner come as Bootstrap 3 panels
+   (.panel-group > .panel > .panel-heading > a[data-toggle=collapse] > .badge + .bold) instead of the Bootstrap 5 .accordion that
+   components/guide-index.css restyles; the same Rivet accordion here: a rule above and below each item, 1.25rem regular toggle text,
+   the count as a badge, a plus/minus icon. Sites that split the list into two columns (col-md-6) get one column, like
+   guides.libraries.indiana.edu; the first column holds the first half of the alphabet, so the order holds. ---- */
+#s-lg-index-list .row:has(> [class*="col-md-"] > .panel-group) {
+   margin: 0;
+}
+
+#s-lg-index-list .row > [class*="col-md-"]:has(> .panel-group) {
+   float: none;
+   padding: 0;
+   width: auto;
+}
+
+#s-lg-index-list .panel-group {
+   border-bottom: 1px solid var(--rvt-color-black-100);
+   margin: 0;
+}
+
+#s-lg-index-list .row > [class*="col-md-"]:not(:last-child) > .panel-group {
+   border-bottom: 0;
+}
+
+#s-lg-index-list .panel-group > .panel {
+   background: transparent;
+   border: 0;
+   border-radius: 0;
+   border-top: 1px solid var(--rvt-color-black-100);
+   box-shadow: none;
+   margin: 0;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading {
+   background: transparent !important;
+   border: 0;
+   border-radius: 0;
+   padding: 0;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a {
+   align-items: center;
+   background: transparent !important;
+   border: 0 !important;
+   border-radius: 0 !important;
+   color: var(--rvt-color-black-500) !important;
+   display: flex;
+   padding: var(--rvt-spacing-md) var(--rvt-spacing-sm);
+   text-decoration: none !important;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a:hover {
+   background-color: var(--rvt-color-black-000) !important;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a:focus-visible {
+   background-color: var(--rvt-color-blue-000) !important;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a > .bold {
+   color: var(--rvt-color-black-500);
+   flex-grow: 1;
+   font-size: var(--rvt-ts-20);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: 1.3;
+   order: 1;
+   padding-right: var(--rvt-spacing-sm);
+   text-align: left;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a > .badge {
+   background-color: var(--rvt-color-black-100);
+   border: .125rem solid var(--rvt-color-black-100);
+   border-radius: 999rem;
+   color: var(--rvt-color-black-500);
+   display: inline-block;
+   float: none !important;
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-medium);
+   letter-spacing: .02rem;
+   line-height: 1;
+   margin-right: var(--rvt-spacing-sm);
+   order: 2;
+   padding: .1875rem .5rem;
+   white-space: nowrap;
+}
+
+/* plus / minus, as in components/accordion.css */
+#s-lg-index-list .panel-group > .panel > .panel-heading > a::after {
+   background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+   background-position: center;
+   background-repeat: no-repeat;
+   background-size: 1rem .125rem, .125rem 1rem;
+   color: var(--rvt-color-black-400);
+   content: "";
+   flex-shrink: 0;
+   height: 1rem;
+   order: 3;
+   width: 1rem;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a[aria-expanded="true"]::after {
+   background-size: 1rem .125rem, 0 0;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-collapse > .panel-body {
+   background: transparent !important;   /* indianapolis dark mode paints it */
+   border: 0 !important;
+   padding: var(--rvt-spacing-xs) var(--rvt-spacing-sm) var(--rvt-spacing-md);
+}

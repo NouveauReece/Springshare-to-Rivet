@@ -1,0 +1,6 @@
+/* iue.libguides.com homepage. Layout and components are shared (sites/_shared/homepage.css, components/guide-index.css). */
+
+/* The site has no homepage title or description: the empty <h1> still adds its margins under the breadcrumb */
+body:has(#s-lg-index-cols > #col2):has(#custom-header) #s-lib-public-header-title {
+   display: none;
+}

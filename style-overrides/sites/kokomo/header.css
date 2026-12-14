@@ -1,0 +1,6 @@
+/* iuk.libguides.com header: the crimson navbar (header > .header-nav) becomes the Rivet header bar (sites/_shared/lockup.css);
+   its lockup image link (.logo-link) becomes the Rivet lockup; the menu is styled in sites/_shared/nav.css. */
+header .header-nav .logo-link {
+   --campus-title: "Library";
+   --campus-subtitle: "Indiana University Kokomo";
+}

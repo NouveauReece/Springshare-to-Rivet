@@ -1,0 +1,111 @@
+/* Campus header lockup: the Rivet `.rvt-lockup` (crimson tab + white trident, bold title over a smaller subtitle) drawn on each campus's
+   own home link, because the campus headers have no Rivet markup and the HTML can't change. Matches the guides.libraries.indiana.edu
+   header (components/header.css): 2.25rem x 2.75rem tab, 1.5rem x 1.875rem trident, 1rem gap, 20px bold title, 14px subtitle.
+
+   How: the tab and trident are two backgrounds on the link; the title is its ::before and the subtitle its ::after, and the link's own
+   content (a banner image or text) is hidden. Each campus sets the two strings on its link in its own header.css:
+     --campus-title: "Library";  --campus-subtitle: "Indiana University Kokomo";
+   The link keeps its href, and the generated text becomes its accessible name.
+
+   The selector list names each campus's home link; add a campus here and set its strings in sites/<campus>/header.css. */
+:is(
+   #s-lib-banner > a,                       /* law.indiana.libguides.com */
+   header > .header-image > a,              /* libguides.ius.edu */
+   header .header-nav .logo-link,           /* iuk.libguides.com */
+   #custom-header .header-branding > a,     /* iue.libguides.com */
+   #top-navbar-header .navbar-brand         /* iu.libguides.com */
+) {
+   --campus-tab-width: 1.75rem;
+   --campus-tab-height: 2.125rem;
+   --campus-trident-width: 1.1875rem;
+   --campus-trident-height: 1.4375rem;
+   align-items: start;
+   background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 34'%3E%3Cpath fill='%23ffffff' d='M18 4.5V7h2v14h-4V2.5h2V0H9v2.5h2V21H7V7h2V4.5H0V7h2v16.6L5.5 27H11v4H9v3h9v-3h-2v-4h5.7l3.3-3.4V7h2V4.5h-9z'/%3E%3C/svg%3E")
+         no-repeat calc((var(--campus-tab-width) - var(--campus-trident-width)) / 2) center / var(--campus-trident-width) var(--campus-trident-height),
+      linear-gradient(var(--rvt-color-crimson-500), var(--rvt-color-crimson-500))
+         no-repeat left center / var(--campus-tab-width) var(--campus-tab-height);
+   border: 0;
+   color: var(--rvt-color-black-500) !important;
+   display: inline-flex;
+   flex-direction: column;
+   flex-shrink: 0;
+   float: none;
+   font-family: var(--rvt-font-base);
+   font-size: 0;                            /* hides a text link's own label ("University Library") */
+   height: auto;
+   justify-content: center;
+   line-height: 0;
+   margin: 0;
+   min-height: var(--campus-tab-height);
+   padding: 0 0 0 calc(var(--campus-tab-width) + var(--rvt-spacing-sm));
+   text-decoration: none !important;
+   white-space: nowrap;
+}
+
+:is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand) > img {
+   display: none;
+}
+
+:is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand)::before {
+   content: var(--campus-title);
+   display: block;
+   font-family: var(--rvt-font-base);    /* the indianapolis theme sets Georgia on its brand link */
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-bold);
+   line-height: 1.1;
+}
+
+:is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand)::after {
+   content: var(--campus-subtitle);
+   display: block;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-12);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: 1.1;
+   margin-top: .125rem;
+}
+
+:is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand):hover {
+   color: var(--rvt-color-black-500) !important;
+   text-decoration: none !important;
+}
+
+@media screen and (min-width: 46.25em) {
+   :is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand) {
+      --campus-tab-width: 2.25rem;
+      --campus-tab-height: 2.75rem;
+      --campus-trident-width: 1.5rem;
+      --campus-trident-height: 1.875rem;
+   }
+
+   :is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand)::before {
+      font-size: var(--rvt-ts-20);
+   }
+
+   :is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand)::after {
+      font-size: var(--rvt-ts-14);
+   }
+}
+
+/* The header bar every campus header becomes: white, full width, Rivet's header shadow, content inside the 86.25rem
+   `.rvt-container-xl` (1.5rem side padding) with 1rem above and below, like `.rvt-header-wrapper .rvt-header-global`. */
+:is(
+   #s-lib-banner,                           /* law */
+   header > .header-image,                  /* southeast */
+   header > .header-nav,                    /* kokomo */
+   #custom-header,                          /* east */
+   header#navbar                            /* indianapolis */
+) {
+   background: var(--rvt-color-white-base) !important;
+   border: 0;
+   border-radius: 0;
+   box-shadow: 0 3px 6px 0 rgba(36, 49, 66, .07);
+   margin: 0;
+   max-width: none;
+   min-height: 0;
+   padding: var(--rvt-spacing-sm) max(var(--rvt-spacing-md), calc((100% - 86.25rem) / 2 + var(--rvt-spacing-md)));
+   position: relative;
+   width: 100%;
+   z-index: 500;
+}

@@ -197,33 +197,80 @@
    }
 }
 
-/* ---- eyebrow (.rvt-card__eyebrow: crimson, 14px, above the title) saying what kind of resource a card is. The markup has no such element and can't change, so it is generated text on
-   the card's body. The kind comes from LibGuides' own tracking id on the title link (`_st_type_id`: 2 = link, 3 = book, 16 = database), which every item carries; items of any other type
-   get no eyebrow instead of a wrong one. Databases and links: the item's wrapper `div`; books: `.s-lg-book-props` (so the label sits beside the cover, not above it). ---- */
-.s-lib-box-content .s-lg-link-list > li > div:not(.s-lg-book)::before,
-.s-lib-box-content .s-lg-link-list .s-lg-book-props::before {
-   color: var(--rvt-color-crimson-500);
-   display: block;
-   font-size: var(--rvt-ts-14);
+/* ---- guide lists (`ul.s-lg-system-list`: a guide title link + `.s-lg-guide-list-info` with author / updated / views) as the same card as a link.
+   There's no wrapper div here, so the `li` itself carries the text indent and the room for the arrow; only the title (`li > a`) gets the arrow, not the author link. ---- */
+.s-lib-box-content .s-lg-system-list {
+   --card-cover-width: 4rem;
+   list-style: none;
+   margin: 0;
+   padding: 0;
+}
+
+.s-lib-box-content div:has(> .s-lg-system-list) + div:has(> .s-lg-system-list) {
+   margin-top: var(--rvt-spacing-lg);
+}
+
+.s-lib-box-content .s-lg-system-list > li {
+   background-color: var(--rvt-color-white-base);
+   border: 0;
+   border-radius: var(--rvt-border-radius-lg);
+   float: none;
+   margin: 0;
+   padding: var(--rvt-spacing-xs) calc(var(--rvt-spacing-xs) + var(--rvt-spacing-xl)) var(--rvt-spacing-xs) calc(var(--rvt-spacing-xs) + var(--card-cover-width) + var(--rvt-spacing-md));
+   position: relative;
+   width: auto;
+}
+
+/* __title */
+.s-lib-box-content .s-lg-system-list > li > a {
+   color: var(--rvt-color-black-500);
+   font-size: var(--rvt-ts-18);
    font-weight: var(--rvt-font-weight-regular);
-   line-height: var(--rvt-line-height-base);
-   text-decoration: none;
+   line-height: 1.3;
+   text-decoration: none !important; /* rivet-custom-lb-az.css: a { text-decoration: underline !important } */
 }
 
-.s-lib-box-content .s-lg-link-list > li:has(a[onclick*="_st_type_id: '16'"]) > div:not(.s-lg-book)::before {
-   content: "Database";
+.s-lib-box-content .s-lg-system-list > li > a:hover {
+   color: var(--rvt-color-blue-500);
+   text-decoration: underline !important;
 }
 
-.s-lib-box-content .s-lg-link-list > li:has(a[onclick*="_st_type_id: '2'"]) > div:not(.s-lg-book)::before {
-   content: "Link";
+/* the circled arrow, as on the link cards */
+.s-lib-box-content .s-lg-system-list > li > a::before {
+   background-color: var(--rvt-color-blue-000);
+   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23006298" viewBox="0 0 16 16"><path d="M1 7h10.844L7.737 2.146 9.263.854 15.31 8l-6.047 7.146-1.526-1.292L11.844 9H1V7Z"></path></svg>');
+   background-position: center;
+   background-repeat: no-repeat;
+   background-size: .75rem .75rem;
+   border-radius: 999rem;
+   box-sizing: content-box;
+   content: "";
+   display: block;
+   height: .75rem;
+   width: .75rem;
+   padding: var(--rvt-spacing-xs);
+   position: absolute;
+   right: var(--rvt-spacing-xs);
+   top: var(--rvt-spacing-xs);
+   transition: all 0.2s ease;
 }
 
-.s-lib-box-content .s-lg-link-list > li:has(a[onclick*="_st_type_id: '3'"]) .s-lg-book-props::before,
-.s-lib-box-content .s-lg-link-list .s-lg-book:has(a[onclick*="_st_type_id: '3'"]) .s-lg-book-props::before {
-   content: "Book";
+.s-lib-box-content .s-lg-system-list > li > a:hover::before {
+   background-color: var(--rvt-color-blue-100);
+   transform: translate(var(--rvt-spacing-xs), 0);
 }
 
-/* a book is also recognised by its own markup, in case the tracking id is missing */
-.s-lib-box-content .s-lg-link-list .s-lg-book .s-lg-book-props::before {
-   content: "Book";
+/* __content: author / updated / views under a black-100 rule, black-400 text */
+.s-lib-box-content .s-lg-system-list .s-lg-guide-list-info {
+   border-top: 1px solid var(--rvt-color-black-100);
+   color: var(--rvt-color-black-400);
+   font-size: var(--rvt-ts-14);
+   margin-top: var(--rvt-spacing-xs);
+   padding-top: var(--rvt-spacing-xs);
+}
+
+@media screen and (max-width: 30em) {
+   .s-lib-box-content .s-lg-system-list > li {
+      padding-left: var(--rvt-spacing-xs);
+   }
 }

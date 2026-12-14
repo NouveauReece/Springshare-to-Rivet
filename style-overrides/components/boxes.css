@@ -79,3 +79,24 @@ body .s-lib-box-title-collapsible .s-lib-box-collapse-toggle:focus-visible { out
 
 /* the chrome-less profile box keeps no strip: an accordion-style row with rules above and below, left-aligned text */
 .s-lib-box.s-lib-box-std:has(.s-lib-profile-container) .s-lib-box-title.s-lib-box-title-collapsible { border-bottom: 1px solid var(--rvt-color-black-100); border-top: 1px solid var(--rvt-color-black-100); padding: 0; text-align: left; }
+
+/* Prose-only boxes: every direct child of .s-lib-box-content is a rich-text asset (div#s-lg-content-… .clearfix). They drop the card chrome (border, radius,
+   header strip and its rule) and read as a heading + text flush with the column. Boxes holding anything else — tabbed (.s-lib-jqtabs), accordion, link/database/book
+   lists (wrapped in a <div>), profiles, widgets/media — keep the card, as do collapsible boxes (their header is a control). */
+.s-lib-box.s-lib-box-std:not(:has(.s-lib-box-title-collapsible)):has(.s-lib-box-content > .clearfix[id^="s-lg-content-"]):not(:has(.s-lib-box-content > :not(.clearfix[id^="s-lg-content-"]:not([class*="s-lg-"]))))  {
+   background-color: transparent;
+   border: 0;
+   border-radius: 0;
+   overflow: visible;
+}
+.s-lib-box.s-lib-box-std:not(:has(.s-lib-box-title-collapsible)):has(.s-lib-box-content > .clearfix[id^="s-lg-content-"]):not(:has(.s-lib-box-content > :not(.clearfix[id^="s-lg-content-"]:not([class*="s-lg-"])))) .s-lib-box-title {
+   background-color: transparent;
+   border-bottom: 0;
+   /* without the strip the h2 must out-rank the bold h3s inside (typography.css) */
+   font-size: var(--rvt-ts-23);
+   font-weight: var(--rvt-font-weight-bold);
+   padding: 0 0 var(--rvt-spacing-xs);
+}
+.s-lib-box.s-lib-box-std:not(:has(.s-lib-box-title-collapsible)):has(.s-lib-box-content > .clearfix[id^="s-lg-content-"]):not(:has(.s-lib-box-content > :not(.clearfix[id^="s-lg-content-"]:not([class*="s-lg-"])))) .s-lib-box-content {
+   padding: 0;
+}

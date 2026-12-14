@@ -124,7 +124,7 @@
 }
 
 .s-lg-icons li:has(> img.s-lg-icon[alt="Resource available without restriction"])::after {
-   content: "public";
+   content: "Public";
 }
 
 

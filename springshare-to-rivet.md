@@ -120,6 +120,7 @@ Hover/focus: blue-500 text + underline (also on the current page). Inline CSS ga
 | `.s-lib-box-content` | `.rvt-card__content` |
 | `.s-lib-box-container` | card wrapper / vertical spacing |
 | `.s-lib-box-collapsible` > `h2.s-lib-box-title-collapsible > button.s-lib-box-collapse-toggle` (title + FA chevron; Bootstrap `collapse` on `.collapse.show`) | Rivet *Accordion* toggle inside the box header: full-width button, `1rem` padding, title 1.25rem regular black-500, plus icon (black-400; vertical bar hidden when `aria-expanded="true"` = minus), hover black-100 (the strip is already black-000), keyboard focus blue-000 with the blue-400 ring drawn inside the box (it clips overflow); no divider under the header while collapsed. Springshare paints the button crimson on `#edeceb` |
+| `.s-lib-box.s-lib-box-std` whose `.s-lib-box-content` holds only rich-text assets (`div#s-lg-content-… .clearfix`, no `s-lg-*` class) | no card chrome: no border, radius, title strip or title rule; title 23px bold (out-ranks the bold `h3`s inside), flush with the column. Tabbed, accordion, link/database/book lists, profiles, widgets and collapsible boxes keep the card |
 | `.s-lib-box` that contains `.s-lib-profile-container` | no chrome: no border, shadow, background or title strip (heading kept, centered, for a11y) |
 
 # Tabs (`tabs.css`)

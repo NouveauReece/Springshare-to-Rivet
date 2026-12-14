@@ -1,0 +1,59 @@
+/* iu.libguides.com dark mode: the site's theme (libguide-style.css) turns dark when the visitor's system is in dark mode
+   (`@media (prefers-color-scheme: dark) { html:not(.light_mode) ... }`) or after "Dark Mode: On" (`.dark_mode ...`). Rivet has no
+   dark theme, and an override can't switch a media query off, so the rules that reach the homepage are answered here with Rivet's
+   light values.
+
+   Each selector has the theme's specificity, (0,1,2) for `html:not(.light_mode) X`: `:where(:scope:has(#branding-bar.iui))` adds none
+   and keeps it to this site, `:is(html)` stands in for the theme's `html`. (A selector starting with `html` would never match inside the
+   bundle's `@scope (:root)`, see scripts/scope-admin.js; `:scope` is the root there and in the unbundled stylesheet.) Being later in the
+   cascade, these win over the theme but still lose to the more specific component rules, as the theme's own rules do. They also cover
+   `.dark_mode` (that class is only ever set without `.light_mode`). */
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) body {
+   background-color: var(--rvt-color-white-base);
+   color: var(--rvt-color-black-500);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) a {
+   color: var(--rvt-color-blue-500);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) a:hover {
+   color: var(--rvt-color-blue-600);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) a.btn {
+   background-color: var(--rvt-color-blue-500);
+   color: var(--rvt-color-white-base);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) a.btn:hover {
+   background-color: var(--rvt-color-blue-600);
+   color: var(--rvt-color-white-base);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) :is(.s-lib-main, .page-header, h2.pad-bottom-sm) {
+   color: var(--rvt-color-black-500);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) :is(.s-lib-box-content, .well) {
+   background-color: var(--rvt-color-white-base);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) .form-control {
+   background-color: var(--rvt-color-white-base);
+   border-color: var(--rvt-color-black-400);
+   color: var(--rvt-color-black-500);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) .form-control::placeholder {
+   color: var(--rvt-color-black-400);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) #s-lib-footer-public a {
+   color: var(--rvt-color-blue-500);
+}
+
+/* The "Dark Mode  On | Off" switch (and its label) in the footer does nothing once the overrides force the light theme */
+body:has(#branding-bar.iui) div:has(> [aria-label="Enable dark mode"]) {
+   display: none;
+}

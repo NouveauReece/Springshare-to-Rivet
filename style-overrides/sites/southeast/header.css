@@ -1,0 +1,6 @@
+/* libguides.ius.edu header: the lockup image (header > .header-image > a > img) becomes the Rivet header bar with the lockup
+   (mechanics in sites/_shared/lockup.css). The site has no navigation menu. */
+header > .header-image > a {
+   --campus-title: "Library";
+   --campus-subtitle: "Indiana University Southeast";
+}

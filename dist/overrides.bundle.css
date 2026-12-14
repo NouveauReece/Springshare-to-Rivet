@@ -14105,6 +14105,27 @@ body .s-lib-box-title-collapsible .s-lib-box-collapse-toggle:focus-visible { out
 /* the chrome-less profile box keeps no strip: an accordion-style row with rules above and below, left-aligned text */
 .s-lib-box.s-lib-box-std:has(.s-lib-profile-container) .s-lib-box-title.s-lib-box-title-collapsible { border-bottom: 1px solid var(--rvt-color-black-100); border-top: 1px solid var(--rvt-color-black-100); padding: 0; text-align: left; }
 
+/* Prose-only boxes: every direct child of .s-lib-box-content is a rich-text asset (div#s-lg-content-… .clearfix). They drop the card chrome (border, radius,
+   header strip and its rule) and read as a heading + text flush with the column. Boxes holding anything else — tabbed (.s-lib-jqtabs), accordion, link/database/book
+   lists (wrapped in a <div>), profiles, widgets/media — keep the card, as do collapsible boxes (their header is a control). */
+.s-lib-box.s-lib-box-std:not(:has(.s-lib-box-title-collapsible)):has(.s-lib-box-content > .clearfix[id^="s-lg-content-"]):not(:has(.s-lib-box-content > :not(.clearfix[id^="s-lg-content-"]:not([class*="s-lg-"]))))  {
+   background-color: transparent;
+   border: 0;
+   border-radius: 0;
+   overflow: visible;
+}
+.s-lib-box.s-lib-box-std:not(:has(.s-lib-box-title-collapsible)):has(.s-lib-box-content > .clearfix[id^="s-lg-content-"]):not(:has(.s-lib-box-content > :not(.clearfix[id^="s-lg-content-"]:not([class*="s-lg-"])))) .s-lib-box-title {
+   background-color: transparent;
+   border-bottom: 0;
+   /* without the strip the h2 must out-rank the bold h3s inside (typography.css) */
+   font-size: var(--rvt-ts-23);
+   font-weight: var(--rvt-font-weight-bold);
+   padding: 0 0 var(--rvt-spacing-xs);
+}
+.s-lib-box.s-lib-box-std:not(:has(.s-lib-box-title-collapsible)):has(.s-lib-box-content > .clearfix[id^="s-lg-content-"]):not(:has(.s-lib-box-content > :not(.clearfix[id^="s-lg-content-"]:not([class*="s-lg-"])))) .s-lib-box-content {
+   padding: 0;
+}
+
 
 /* style-overrides/components/tabs.css */
 /* Tabbed box: ul.nav-tabs -> .rvt-tabs__tablist, a.nav-link -> .rvt-tabs__tab ([aria-selected=true]), .tab-content > .tab-pane -> .rvt-tabs__panel */
@@ -20511,39 +20532,1323 @@ body:has(#errorcode) > main::after {
    }
 }
 
-/* ---- eyebrow (.rvt-card__eyebrow: crimson, 14px, above the title) saying what kind of resource a card is. The markup has no such element and can't change, so it is generated text on
-   the card's body. The kind comes from LibGuides' own tracking id on the title link (`_st_type_id`: 2 = link, 3 = book, 16 = database), which every item carries; items of any other type
-   get no eyebrow instead of a wrong one. Databases and links: the item's wrapper `div`; books: `.s-lg-book-props` (so the label sits beside the cover, not above it). ---- */
-.s-lib-box-content .s-lg-link-list > li > div:not(.s-lg-book)::before,
-.s-lib-box-content .s-lg-link-list .s-lg-book-props::before {
-   color: var(--rvt-color-crimson-500);
-   display: block;
-   font-size: var(--rvt-ts-14);
+/* ---- guide lists (`ul.s-lg-system-list`: a guide title link + `.s-lg-guide-list-info` with author / updated / views) as the same card as a link.
+   There's no wrapper div here, so the `li` itself carries the text indent and the room for the arrow; only the title (`li > a`) gets the arrow, not the author link. ---- */
+.s-lib-box-content .s-lg-system-list {
+   --card-cover-width: 4rem;
+   list-style: none;
+   margin: 0;
+   padding: 0;
+}
+
+.s-lib-box-content div:has(> .s-lg-system-list) + div:has(> .s-lg-system-list) {
+   margin-top: var(--rvt-spacing-lg);
+}
+
+.s-lib-box-content .s-lg-system-list > li {
+   background-color: var(--rvt-color-white-base);
+   border: 0;
+   border-radius: var(--rvt-border-radius-lg);
+   float: none;
+   margin: 0;
+   padding: var(--rvt-spacing-xs) calc(var(--rvt-spacing-xs) + var(--rvt-spacing-xl)) var(--rvt-spacing-xs) calc(var(--rvt-spacing-xs) + var(--card-cover-width) + var(--rvt-spacing-md));
+   position: relative;
+   width: auto;
+}
+
+/* __title */
+.s-lib-box-content .s-lg-system-list > li > a {
+   color: var(--rvt-color-black-500);
+   font-size: var(--rvt-ts-18);
    font-weight: var(--rvt-font-weight-regular);
-   line-height: var(--rvt-line-height-base);
-   text-decoration: none;
+   line-height: 1.3;
+   text-decoration: none !important; /* rivet-custom-lb-az.css: a { text-decoration: underline !important } */
 }
 
-.s-lib-box-content .s-lg-link-list > li:has(a[onclick*="_st_type_id: '16'"]) > div:not(.s-lg-book)::before {
-   content: "Database";
+.s-lib-box-content .s-lg-system-list > li > a:hover {
+   color: var(--rvt-color-blue-500);
+   text-decoration: underline !important;
 }
 
-.s-lib-box-content .s-lg-link-list > li:has(a[onclick*="_st_type_id: '2'"]) > div:not(.s-lg-book)::before {
-   content: "Link";
+/* the circled arrow, as on the link cards */
+.s-lib-box-content .s-lg-system-list > li > a::before {
+   background-color: var(--rvt-color-blue-000);
+   background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23006298" viewBox="0 0 16 16"><path d="M1 7h10.844L7.737 2.146 9.263.854 15.31 8l-6.047 7.146-1.526-1.292L11.844 9H1V7Z"></path></svg>');
+   background-position: center;
+   background-repeat: no-repeat;
+   background-size: .75rem .75rem;
+   border-radius: 999rem;
+   box-sizing: content-box;
+   content: "";
+   display: block;
+   height: .75rem;
+   width: .75rem;
+   padding: var(--rvt-spacing-xs);
+   position: absolute;
+   right: var(--rvt-spacing-xs);
+   top: var(--rvt-spacing-xs);
+   transition: all 0.2s ease;
 }
 
-.s-lib-box-content .s-lg-link-list > li:has(a[onclick*="_st_type_id: '3'"]) .s-lg-book-props::before,
-.s-lib-box-content .s-lg-link-list .s-lg-book:has(a[onclick*="_st_type_id: '3'"]) .s-lg-book-props::before {
-   content: "Book";
+.s-lib-box-content .s-lg-system-list > li > a:hover::before {
+   background-color: var(--rvt-color-blue-100);
+   transform: translate(var(--rvt-spacing-xs), 0);
 }
 
-/* a book is also recognised by its own markup, in case the tracking id is missing */
-.s-lib-box-content .s-lg-link-list .s-lg-book .s-lg-book-props::before {
-   content: "Book";
+/* __content: author / updated / views under a black-100 rule, black-400 text */
+.s-lib-box-content .s-lg-system-list .s-lg-guide-list-info {
+   border-top: 1px solid var(--rvt-color-black-100);
+   color: var(--rvt-color-black-400);
+   font-size: var(--rvt-ts-14);
+   margin-top: var(--rvt-spacing-xs);
+   padding-top: var(--rvt-spacing-xs);
+}
+
+@media screen and (max-width: 30em) {
+   .s-lib-box-content .s-lg-system-list > li {
+      padding-left: var(--rvt-spacing-xs);
+   }
 }
 
 
 /* @import url("components/test-link-hub.css") */
+
+/* Campus LibGuides sites: shared campus pieces, then one folder per site (each folder's index.css imports its files) */
+/* style-overrides/sites/_shared/lockup.css */
+/* Campus header lockup: the Rivet `.rvt-lockup` (crimson tab + white trident, bold title over a smaller subtitle) drawn on each campus's
+   own home link, because the campus headers have no Rivet markup and the HTML can't change. Matches the guides.libraries.indiana.edu
+   header (components/header.css): 2.25rem x 2.75rem tab, 1.5rem x 1.875rem trident, 1rem gap, 20px bold title, 14px subtitle.
+
+   How: the tab and trident are two backgrounds on the link; the title is its ::before and the subtitle its ::after, and the link's own
+   content (a banner image or text) is hidden. Each campus sets the two strings on its link in its own header.css:
+     --campus-title: "Library";  --campus-subtitle: "Indiana University Kokomo";
+   The link keeps its href, and the generated text becomes its accessible name.
+
+   The selector list names each campus's home link; add a campus here and set its strings in sites/<campus>/header.css. */
+:is(
+   #s-lib-banner > a,                       /* law.indiana.libguides.com */
+   header > .header-image > a,              /* libguides.ius.edu */
+   header .header-nav .logo-link,           /* iuk.libguides.com */
+   #custom-header .header-branding > a,     /* iue.libguides.com */
+   #top-navbar-header .navbar-brand         /* iu.libguides.com */
+) {
+   --campus-tab-width: 1.75rem;
+   --campus-tab-height: 2.125rem;
+   --campus-trident-width: 1.1875rem;
+   --campus-trident-height: 1.4375rem;
+   align-items: start;
+   background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 34'%3E%3Cpath fill='%23ffffff' d='M18 4.5V7h2v14h-4V2.5h2V0H9v2.5h2V21H7V7h2V4.5H0V7h2v16.6L5.5 27H11v4H9v3h9v-3h-2v-4h5.7l3.3-3.4V7h2V4.5h-9z'/%3E%3C/svg%3E")
+         no-repeat calc((var(--campus-tab-width) - var(--campus-trident-width)) / 2) center / var(--campus-trident-width) var(--campus-trident-height),
+      linear-gradient(var(--rvt-color-crimson-500), var(--rvt-color-crimson-500))
+         no-repeat left center / var(--campus-tab-width) var(--campus-tab-height);
+   border: 0;
+   color: var(--rvt-color-black-500) !important;
+   display: inline-flex;
+   flex-direction: column;
+   flex-shrink: 0;
+   float: none;
+   font-family: var(--rvt-font-base);
+   font-size: 0;                            /* hides a text link's own label ("University Library") */
+   height: auto;
+   justify-content: center;
+   line-height: 0;
+   margin: 0;
+   min-height: var(--campus-tab-height);
+   padding: 0 0 0 calc(var(--campus-tab-width) + var(--rvt-spacing-sm));
+   text-decoration: none !important;
+   white-space: nowrap;
+}
+
+:is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand) > img {
+   display: none;
+}
+
+:is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand)::before {
+   content: var(--campus-title);
+   display: block;
+   font-family: var(--rvt-font-base);    /* the indianapolis theme sets Georgia on its brand link */
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-bold);
+   line-height: 1.1;
+}
+
+:is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand)::after {
+   content: var(--campus-subtitle);
+   display: block;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-12);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: 1.1;
+   margin-top: .125rem;
+}
+
+:is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand):hover {
+   color: var(--rvt-color-black-500) !important;
+   text-decoration: none !important;
+}
+
+@media screen and (min-width: 46.25em) {
+   :is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand) {
+      --campus-tab-width: 2.25rem;
+      --campus-tab-height: 2.75rem;
+      --campus-trident-width: 1.5rem;
+      --campus-trident-height: 1.875rem;
+   }
+
+   :is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand)::before {
+      font-size: var(--rvt-ts-20);
+   }
+
+   :is(#s-lib-banner > a, header > .header-image > a, header .header-nav .logo-link, #custom-header .header-branding > a, #top-navbar-header .navbar-brand)::after {
+      font-size: var(--rvt-ts-14);
+   }
+}
+
+/* The header bar every campus header becomes: white, full width, Rivet's header shadow, content inside the 86.25rem
+   `.rvt-container-xl` (1.5rem side padding) with 1rem above and below, like `.rvt-header-wrapper .rvt-header-global`. */
+:is(
+   #s-lib-banner,                           /* law */
+   header > .header-image,                  /* southeast */
+   header > .header-nav,                    /* kokomo */
+   #custom-header,                          /* east */
+   header#navbar                            /* indianapolis */
+) {
+   background: var(--rvt-color-white-base) !important;
+   border: 0;
+   border-radius: 0;
+   box-shadow: 0 3px 6px 0 rgba(36, 49, 66, .07);
+   margin: 0;
+   max-width: none;
+   min-height: 0;
+   padding: var(--rvt-spacing-sm) max(var(--rvt-spacing-md), calc((100% - 86.25rem) / 2 + var(--rvt-spacing-md)));
+   position: relative;
+   width: 100%;
+   z-index: 500;
+}
+
+
+/* style-overrides/sites/_shared/homepage.css */
+/* Campus LibGuides homepages (index.php): the layout of the guides.libraries.indiana.edu homepage rebuilt on Springshare's default
+   homepage template, which every campus site uses. The guides.libraries.indiana.edu template is custom (the search sits in the tab bar,
+   #col2 is nested inside a full-width #col1) and part of its layout comes from its own rivet-custom-lb-az.css, which the campus sites
+   don't load. Component styling (tabs, list rows, side boxes) is shared from components/guide-index.css.
+
+   Scope: the default template has #col2 as a direct child of #s-lg-index-cols; the guides.libraries.indiana.edu template doesn't, so
+   none of this touches it. Two template generations are in use: Bootstrap 5 (east, southeast, kokomo) and Bootstrap 3
+   (indianapolis, law); the BS3-only fixes say so. */
+
+/* BS3 `.container` has fixed widths per breakpoint (1170px at 1200px+); let components/layout.css's 78.75rem max-width apply */
+:is(#s-lib-public-header, #s-lib-public-nav, #s-lib-public-main, #s-lib-footer-public).container {
+   width: auto;
+}
+
+/* Page header block: 35px under the site header and 20px above the content, as on guides.libraries.indiana.edu */
+body:has(#s-lg-index-cols > #col2) #s-lib-public-header {
+   margin-bottom: 1.25rem;
+   margin-top: 2.1875rem;
+   padding-bottom: 0;
+   padding-top: 0;
+}
+
+body:has(#s-lg-index-cols > #col2) #s-lib-public-header-desc {
+   color: var(--rvt-color-black-500);
+   font-size: var(--rvt-ts-14);
+   margin: 0;
+}
+
+/* ---- columns: tab bar and the "Showing N Guides / Display" row span the page; the list and the side column (a third of the width,
+   2.5rem gap) start below them side by side. #col1 is flattened so its parts can be placed. ---- */
+#s-lg-index-cols:has(> #col2) {
+   column-gap: 2.5rem;
+   display: grid;
+   grid-template-columns: minmax(0, 1fr) 33.3333%;
+   margin: 0;
+}
+
+#s-lg-index-cols:has(> #col2) > :is(#col1, #col2) {
+   float: none;
+   margin: 0;
+   max-width: none;
+   padding: 0;
+   width: auto;
+}
+
+#s-lg-index-cols:has(> #col2) > #col1,
+#s-lg-index-cols:has(> #col2) > #col1 > .clearfix {
+   display: contents;
+}
+
+#s-lg-index-cols:has(> #col2) > #col1 > :not(#s-lg-index-list),
+#s-lg-index-cols:has(> #col2) > #col1 > .clearfix > * {
+   grid-column: 1 / -1;
+}
+
+#s-lg-index-cols:has(> #col2) #s-lg-index-list {
+   grid-column: 1;
+}
+
+#s-lg-index-cols:has(> #col2) > #col2 {
+   grid-column: 2;
+}
+
+@media screen and (max-width: 47.99em) {
+   #s-lg-index-cols:has(> #col2) {
+      grid-template-columns: minmax(0, 1fr);
+   }
+
+   #s-lg-index-cols:has(> #col2) > #col2 {
+      grid-column: 1;
+      margin-top: var(--rvt-spacing-lg);
+   }
+}
+
+/* ---- tab bar: the tabs and the search on one row, like #search-guides on guides.libraries.indiana.edu (the default template puts the
+   search in a second grey row, #s-lg-hp-nav-bottom) ---- */
+#s-lg-hp-nav:has(#s-lg-hp-nav-bottom) {
+   margin-bottom: var(--rvt-spacing-md) !important;   /* BS5 template: .mb-3 is !important */
+}
+
+#s-lg-hp-nav > ul:has(> #s-lg-hp-nav-bottom) {
+   align-items: center;
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--rvt-spacing-xs) var(--rvt-spacing-md);
+   list-style: none;
+   margin: 0;
+   padding: .625rem;                /* guides.libraries.indiana.edu: the tab row's <li> has 10px padding */
+}
+
+#s-lg-hp-nav > ul:has(> #s-lg-hp-nav-bottom) > li {
+   margin: 0;
+   padding: 0;
+}
+
+#s-lg-hp-nav > ul:has(> #s-lg-hp-nav-bottom) .nav-pills {
+   margin: 0 !important;            /* BS5 template: .mb-3 */
+}
+
+#s-lg-hp-nav #s-lg-hp-nav-bottom {
+   background: transparent;
+   border: 0;
+   margin-left: auto;
+}
+
+#s-lg-hp-nav-bottom .clearfix::after {
+   content: none;
+}
+
+#s-lg-hp-nav-bottom form {
+   align-items: center;
+   display: flex;
+   float: none !important;          /* BS3 .pull-right */
+   justify-content: flex-end;
+   margin: 0;
+}
+
+#s-lg-hp-nav-bottom form > span {
+   color: var(--rvt-color-black-500);
+   font-size: var(--rvt-ts-14);
+   margin-right: var(--rvt-spacing-xs);
+}
+
+#s-lg-hp-nav-bottom .form-group {
+   margin: 0;
+}
+
+#s-lg-hp-nav-bottom .input-group {
+   display: flex;
+   flex-wrap: nowrap;
+   width: auto;
+}
+
+#s-lg-hp-nav-bottom .input-group-btn {
+   display: flex;
+   width: auto;
+}
+
+#s-lg-hp-nav-bottom .form-control {
+   background-color: var(--rvt-color-white-base);
+   border-bottom-right-radius: 0;
+   border-top-right-radius: 0;
+   float: none;
+   width: 12.25rem;
+}
+
+#s-lg-hp-nav-bottom .btn {
+   background-color: var(--rvt-color-blue-500);
+   border: .125rem solid var(--rvt-color-blue-500) !important;
+   border-bottom-left-radius: 0;
+   border-top-left-radius: 0;
+   color: var(--rvt-color-white-base);
+   font-weight: var(--rvt-font-weight-bold);
+   margin-left: -1px;
+   text-decoration: none !important;   /* indianapolis: the theme underlines buttons */
+}
+
+#s-lg-hp-nav-bottom .btn:hover {
+   background-color: var(--rvt-color-blue-600);
+   border-color: var(--rvt-color-blue-600) !important;
+   color: var(--rvt-color-white-base);
+}
+
+#s-lg-hp-nav-bottom .btn:active {
+   background-color: var(--rvt-color-blue-700);
+   border-color: var(--rvt-color-blue-700) !important;
+}
+
+/* The campus sites have five tabs (By Group, By Owner); components/guide-index.css rounds the 4th, which is the last on
+   guides.libraries.indiana.edu. Round the real last one instead. */
+#s-lg-hp-nav .s-lg-index-nav-btn:nth-child(4):has(+ .s-lg-index-nav-btn) > .btn {
+   border-bottom-right-radius: 0;
+   border-top-right-radius: 0;
+}
+
+#s-lg-hp-nav .s-lg-index-nav-btn:last-child > .btn {
+   border-bottom-right-radius: var(--rvt-border-radius-md);
+   border-top-right-radius: var(--rvt-border-radius-md);
+}
+
+/* ---- "Showing N Guides" / Display row ---- */
+#s-lg-list-controls {
+   margin-bottom: 0 !important;
+}
+
+/* BS3 (law, indianapolis): .pull-left / .pull-right floats and a bold `label`. Springshare's script shows and hides the row with an
+   inline `display`, so the flex layout needs !important and skips the hidden state. */
+#s-lg-guide-list-controls:has(> .pull-left):not([style*="none"]) {
+   display: flex !important;
+}
+
+#s-lg-guide-list-controls:has(> .pull-left) {
+   align-items: center;
+   flex-wrap: wrap;
+   justify-content: space-between;
+   margin-bottom: var(--rvt-spacing-md);
+}
+
+#s-lg-guide-list-controls:has(> .pull-left)::before,
+#s-lg-guide-list-controls:has(> .pull-left)::after {
+   content: none;
+}
+
+#s-lg-guide-list-controls > :is(.pull-left, .pull-right) {
+   float: none !important;
+}
+
+#s-lg-guide-list-controls #s-lg-index-list-header {
+   margin-bottom: 0 !important;
+   margin-top: 0;
+}
+
+#form-group-s-lg-guide-order.form-inline .form-group,
+#form-group-s-lg-guide-order.form-inline {
+   align-items: center;
+   display: flex;
+   gap: var(--rvt-spacing-xs);
+}
+
+#form-group-s-lg-guide-order.form-inline label {
+   color: var(--rvt-color-black-500);
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   margin: 0;
+}
+
+#form-group-s-lg-guide-order.form-inline .form-control {
+   width: auto;
+}
+
+#form-group-s-lg-guide-order.form-inline .btn {
+   background-color: var(--rvt-color-blue-500);
+   border: .125rem solid var(--rvt-color-blue-500);
+   color: var(--rvt-color-white-base);
+   font-weight: var(--rvt-font-weight-bold);
+}
+
+#form-group-s-lg-guide-order.form-inline .btn:hover {
+   background-color: var(--rvt-color-blue-600);
+   border-color: var(--rvt-color-blue-600);
+}
+
+/* ---- BS3 (law, indianapolis): By Subject / By Group / By Type / By Owner come as Bootstrap 3 panels
+   (.panel-group > .panel > .panel-heading > a[data-toggle=collapse] > .badge + .bold) instead of the Bootstrap 5 .accordion that
+   components/guide-index.css restyles; the same Rivet accordion here: a rule above and below each item, 1.25rem regular toggle text,
+   the count as a badge, a plus/minus icon. Sites that split the list into two columns (col-md-6) get one column, like
+   guides.libraries.indiana.edu; the first column holds the first half of the alphabet, so the order holds. ---- */
+#s-lg-index-list .row:has(> [class*="col-md-"] > .panel-group) {
+   margin: 0;
+}
+
+#s-lg-index-list .row > [class*="col-md-"]:has(> .panel-group) {
+   float: none;
+   padding: 0;
+   width: auto;
+}
+
+#s-lg-index-list .panel-group {
+   border-bottom: 1px solid var(--rvt-color-black-100);
+   margin: 0;
+}
+
+#s-lg-index-list .row > [class*="col-md-"]:not(:last-child) > .panel-group {
+   border-bottom: 0;
+}
+
+#s-lg-index-list .panel-group > .panel {
+   background: transparent;
+   border: 0;
+   border-radius: 0;
+   border-top: 1px solid var(--rvt-color-black-100);
+   box-shadow: none;
+   margin: 0;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading {
+   background: transparent !important;
+   border: 0;
+   border-radius: 0;
+   padding: 0;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a {
+   align-items: center;
+   background: transparent !important;
+   border: 0 !important;
+   border-radius: 0 !important;
+   color: var(--rvt-color-black-500) !important;
+   display: flex;
+   padding: var(--rvt-spacing-md) var(--rvt-spacing-sm);
+   text-decoration: none !important;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a:hover {
+   background-color: var(--rvt-color-black-000) !important;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a:focus-visible {
+   background-color: var(--rvt-color-blue-000) !important;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a > .bold {
+   color: var(--rvt-color-black-500);
+   flex-grow: 1;
+   font-size: var(--rvt-ts-20);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: 1.3;
+   order: 1;
+   padding-right: var(--rvt-spacing-sm);
+   text-align: left;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a > .badge {
+   background-color: var(--rvt-color-black-100);
+   border: .125rem solid var(--rvt-color-black-100);
+   border-radius: 999rem;
+   color: var(--rvt-color-black-500);
+   display: inline-block;
+   float: none !important;
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-medium);
+   letter-spacing: .02rem;
+   line-height: 1;
+   margin-right: var(--rvt-spacing-sm);
+   order: 2;
+   padding: .1875rem .5rem;
+   white-space: nowrap;
+}
+
+/* plus / minus, as in components/accordion.css */
+#s-lg-index-list .panel-group > .panel > .panel-heading > a::after {
+   background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+   background-position: center;
+   background-repeat: no-repeat;
+   background-size: 1rem .125rem, .125rem 1rem;
+   color: var(--rvt-color-black-400);
+   content: "";
+   flex-shrink: 0;
+   height: 1rem;
+   order: 3;
+   width: 1rem;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-heading > a[aria-expanded="true"]::after {
+   background-size: 1rem .125rem, 0 0;
+}
+
+#s-lg-index-list .panel-group > .panel > .panel-collapse > .panel-body {
+   background: transparent !important;   /* indianapolis dark mode paints it */
+   border: 0 !important;
+   padding: var(--rvt-spacing-xs) var(--rvt-spacing-sm) var(--rvt-spacing-md);
+}
+
+
+/* style-overrides/sites/_shared/nav.css */
+/* Campus header menus (Bootstrap 5 `.navbar` in the east and kokomo headers) as the guides.libraries.indiana.edu header menu
+   (components/header.css): right-aligned 14px black-500 links, 1rem apart, blue + outline on hover; dropdowns as Rivet
+   `.rvt-dropdown__menu` (white, rounded, shadowed, 14px items with a blue-000 hover). Bootstrap's own script still opens them.
+   Below Bootstrap's `md` breakpoint the menu collapses behind the toggle button, as Rivet's header does below `lg`. */
+:is(header > .header-nav, #custom-header .header-nav) .navbar {
+   background: transparent !important;
+   padding: 0;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .navbar > .container {
+   align-items: center;
+   display: flex;
+   flex: 1 1 auto;                  /* a flex item of .navbar: fill it instead of shrinking to the centre with margin: auto */
+   flex-wrap: wrap;
+   gap: 0 var(--rvt-spacing-lg);
+   justify-content: space-between;
+   margin: 0;
+   max-width: none;
+   padding: 0;
+   width: auto;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .navbar-collapse {
+   justify-content: flex-end;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .navbar-nav {
+   align-items: center;
+   gap: 0 var(--rvt-spacing-md);
+   margin: 0;
+}
+
+/* the second list (Canvas, IU Knowledge Base) follows the first one, 1rem after it, instead of being pushed to the far right */
+:is(header > .header-nav, #custom-header .header-nav) .navbar-nav + .navbar-nav {
+   margin-left: var(--rvt-spacing-md) !important;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .nav-link {
+   color: var(--rvt-color-black-500) !important;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: 1.5;
+   padding: 0 !important;
+   text-decoration: none !important;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .nav-link:is(:hover, :focus-visible, .show) {
+   color: var(--rvt-color-blue-500) !important;
+   outline: .125rem solid var(--rvt-color-blue-400);
+   outline-offset: .125rem;
+}
+
+/* dropdown caret -> Rivet's 16px chevron-down at 10px */
+:is(header > .header-nav, #custom-header .header-nav) .dropdown-toggle::after {
+   background: currentColor;
+   border: 0;
+   height: .625rem;
+   margin-left: .25rem;
+   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12.1.6 4.7l1.4-1.4 6 6 6-6 1.4 1.4L8 12.1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+   vertical-align: middle;
+   width: .625rem;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .dropdown-menu {
+   background-color: var(--rvt-color-white-base);
+   border: 0;
+   border-radius: var(--rvt-border-radius-md);
+   box-shadow: 0 .25rem .5rem rgba(36, 49, 66, .16);
+   margin-top: var(--rvt-spacing-xs) !important;
+   min-width: 12.5rem;
+   padding: var(--rvt-spacing-xs) 0;
+   z-index: 1000;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .dropdown-item {
+   color: var(--rvt-color-black-500) !important;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-14);
+   padding: .375rem var(--rvt-spacing-sm);
+   text-decoration: none !important;
+   white-space: normal;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .dropdown-item:is(:hover, :focus) {
+   background-color: var(--rvt-color-blue-000);
+   color: var(--rvt-color-blue-500) !important;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .dropdown-item:focus-visible {
+   box-shadow: inset 0 0 0 .125rem var(--rvt-color-blue-500);
+   outline: none;
+}
+
+/* menu toggle (below md) -> Rivet's global toggle: a 2.5rem square with the 16px hamburger */
+:is(header > .header-nav, #custom-header .header-nav) .navbar-toggler {
+   align-items: center;
+   background: transparent;
+   border: 0;
+   border-radius: var(--rvt-border-radius-md);
+   color: var(--rvt-color-black-500);
+   display: none;
+   height: 2.5rem;
+   justify-content: center;
+   margin-left: auto;
+   padding: 0;
+   width: 2.5rem;
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .navbar-toggler:hover {
+   background-color: var(--rvt-color-black-000);
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .navbar-toggler:focus-visible {
+   box-shadow: 0 0 0 .125rem var(--rvt-color-blue-400);
+}
+
+:is(header > .header-nav, #custom-header .header-nav) .navbar-toggler-icon {
+   background: currentColor;
+   height: 1rem;
+   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M15 4H1V2h14v2Zm0 5H1V7h14v2ZM1 14h14v-2H1v2Z'/%3E%3C/svg%3E") center / contain no-repeat;
+   width: 1rem;
+}
+
+@media screen and (max-width: 47.99em) {
+   :is(header > .header-nav, #custom-header .header-nav) .navbar-toggler {
+      display: inline-flex;
+   }
+
+   /* the open menu drops below the bar as a full-width list with row dividers, like Rivet's mobile header menu */
+   :is(header > .header-nav, #custom-header .header-nav) .navbar-collapse {
+      flex-basis: 100%;
+   }
+
+   :is(header > .header-nav, #custom-header .header-nav) .navbar-nav {
+      align-items: stretch;
+      padding-top: var(--rvt-spacing-sm);
+      width: 100%;
+   }
+
+   :is(header > .header-nav, #custom-header .header-nav) .navbar-nav + .navbar-nav {
+      margin-left: 0 !important;
+      padding-top: 0;
+   }
+
+   :is(header > .header-nav, #custom-header .header-nav) .nav-item {
+      border-top: 1px solid var(--rvt-color-black-100);
+   }
+
+   :is(header > .header-nav, #custom-header .header-nav) .nav-link {
+      padding: .5rem 0 .5rem .25rem !important;
+   }
+
+   :is(header > .header-nav, #custom-header .header-nav) .dropdown-menu {
+      box-shadow: none;
+      margin-top: 0 !important;
+   }
+}
+
+
+/* style-overrides/sites/indianapolis/index.css */
+/* iu.libguides.com (IU Indianapolis University Library) */
+/* style-overrides/sites/indianapolis/dark-mode.css */
+/* iu.libguides.com dark mode: the site's theme (libguide-style.css) turns dark when the visitor's system is in dark mode
+   (`@media (prefers-color-scheme: dark) { html:not(.light_mode) ... }`) or after "Dark Mode: On" (`.dark_mode ...`). Rivet has no
+   dark theme, and an override can't switch a media query off, so the rules that reach the homepage are answered here with Rivet's
+   light values.
+
+   Each selector has the theme's specificity, (0,1,2) for `html:not(.light_mode) X`: `:where(:scope:has(#branding-bar.iui))` adds none
+   and keeps it to this site, `:is(html)` stands in for the theme's `html`. (A selector starting with `html` would never match inside the
+   bundle's `@scope (:root)`, see scripts/scope-admin.js; `:scope` is the root there and in the unbundled stylesheet.) Being later in the
+   cascade, these win over the theme but still lose to the more specific component rules, as the theme's own rules do. They also cover
+   `.dark_mode` (that class is only ever set without `.light_mode`). */
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) body {
+   background-color: var(--rvt-color-white-base);
+   color: var(--rvt-color-black-500);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) a {
+   color: var(--rvt-color-blue-500);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) a:hover {
+   color: var(--rvt-color-blue-600);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) a.btn {
+   background-color: var(--rvt-color-blue-500);
+   color: var(--rvt-color-white-base);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) a.btn:hover {
+   background-color: var(--rvt-color-blue-600);
+   color: var(--rvt-color-white-base);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) :is(.s-lib-main, .page-header, h2.pad-bottom-sm) {
+   color: var(--rvt-color-black-500);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) :is(.s-lib-box-content, .well) {
+   background-color: var(--rvt-color-white-base);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) .form-control {
+   background-color: var(--rvt-color-white-base);
+   border-color: var(--rvt-color-black-400);
+   color: var(--rvt-color-black-500);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) .form-control::placeholder {
+   color: var(--rvt-color-black-400);
+}
+
+:where(:scope:has(#branding-bar.iui)):is(html):not(.light_mode) #s-lib-footer-public a {
+   color: var(--rvt-color-blue-500);
+}
+
+/* The "Dark Mode  On | Off" switch (and its label) in the footer does nothing once the overrides force the light theme */
+body:has(#branding-bar.iui) div:has(> [aria-label="Enable dark mode"]) {
+   display: none;
+}
+
+
+/* style-overrides/sites/indianapolis/header.css */
+/* iu.libguides.com header (Bootstrap 3, the University Library's Drupal theme): header#navbar becomes the Rivet header bar
+   (sites/_shared/lockup.css). The IU branding strip (#branding-bar: trident + "Indiana University Indianapolis") is folded into the
+   lockup; "University Library" (.navbar-brand) becomes the lockup link. On the right: the utility links (Today's Hours, Get Help,
+   Other Libraries) in a small row above the main menu, which loses its black bar. The site's own script still opens the menus. */
+header#navbar {
+   align-items: center;
+   column-gap: var(--rvt-spacing-lg);
+   display: grid;
+   grid-template-areas:
+      "brand util"
+      "brand menu";
+   grid-template-columns: auto minmax(0, 1fr);
+   row-gap: var(--rvt-spacing-xs);
+}
+
+/* Bootstrap 3 clearfix pseudo-elements would become grid items */
+header#navbar::before,
+header#navbar::after,
+header#navbar #top-navbar-header::before,
+header#navbar #top-navbar-header::after {
+   content: none;
+}
+
+header#navbar #branding-bar {
+   display: none;
+}
+
+header#navbar #top-navbar-header {
+   display: contents;
+}
+
+header#navbar .region-navigation {
+   grid-area: brand;
+}
+
+header#navbar #top-navbar-header .navbar-brand {
+   --campus-title: "University Library";
+   --campus-subtitle: "Indiana University Indianapolis";
+   margin: 0 !important;            /* inline style="margin-top:10px" */
+}
+
+/* ---- utility links: Today's Hours / Get Help / Other Libraries, 14px, right-aligned (they float right in reverse DOM order) ---- */
+header#navbar #top-navbar-header > div:not(.region) {
+   align-items: center;
+   display: flex;
+   flex-direction: row-reverse;
+   gap: var(--rvt-spacing-md);
+   grid-area: util;
+}
+
+header#navbar .navbar-links {
+   color: var(--rvt-color-black-500);
+   float: none !important;
+   font-size: var(--rvt-ts-14);
+   line-height: 1.5;
+   margin: 0 !important;            /* inline style="margin-top:30px" */
+   padding: 0;
+   position: relative;
+}
+
+header#navbar .navbar-links :is(b, b a, .ul-hours-label) {
+   font-weight: var(--rvt-font-weight-regular) !important;
+}
+
+header#navbar .navbar-links a,
+header#navbar .navbar-links #hours_today {
+   color: var(--rvt-color-black-500) !important;
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   text-decoration: none !important;
+}
+
+header#navbar .navbar-links #hours_today {
+   color: var(--rvt-color-black-400) !important;
+}
+
+header#navbar .navbar-links a:is(:hover, :focus-visible, .open) {
+   background: transparent !important;
+   color: var(--rvt-color-blue-500) !important;
+   outline: .125rem solid var(--rvt-color-blue-400);
+   outline-offset: .125rem;
+}
+
+/* "Other Libraries" menu -> Rivet dropdown, right-aligned under its link */
+header#navbar #other-libraries-drop {
+   background-color: var(--rvt-color-white-base) !important;
+   border: 0 !important;
+   border-radius: var(--rvt-border-radius-md);
+   box-shadow: 0 .25rem .5rem rgba(36, 49, 66, .16) !important;
+   left: auto;
+   margin-top: var(--rvt-spacing-xs);
+   min-width: 12.5rem;
+   padding: var(--rvt-spacing-xs) 0;
+   position: absolute;
+   right: 0;
+   top: 100%;
+   z-index: 1000;
+}
+
+header#navbar #other-libraries-drop ul {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+}
+
+header#navbar #other-libraries-drop li {
+   border: 0 !important;
+   margin: 0;
+}
+
+header#navbar #other-libraries-drop li > a {
+   background: transparent !important;
+   color: var(--rvt-color-black-500) !important;
+   display: block;
+   font-size: var(--rvt-ts-14);
+   outline: none;
+   padding: .375rem var(--rvt-spacing-sm);
+   text-decoration: none !important;
+   white-space: nowrap;
+}
+
+header#navbar #other-libraries-drop li > a:is(:hover, :focus-visible) {
+   background-color: var(--rvt-color-blue-000) !important;
+   color: var(--rvt-color-blue-500) !important;
+   outline: none;
+}
+
+/* ---- main menu (RESEARCH, INSTRUCTION, ...): no black bar; right-aligned 14px items 1rem apart, like the
+   guides.libraries.indiana.edu header menu. The labels are uppercase in the markup. ---- */
+header#navbar #navbar-collapse {
+   background: transparent !important;
+   border: 0;
+   box-shadow: none;
+   grid-area: menu;
+   margin: 0;
+   padding: 0;
+}
+
+header#navbar #navbar-collapse ul.navbar-nav {
+   align-items: center;
+   background: transparent !important;
+   border-radius: 0;
+   display: flex;
+   flex-wrap: wrap;
+   float: none;
+   gap: var(--rvt-spacing-xs) var(--rvt-spacing-md);
+   justify-content: flex-end;
+   margin: 0;
+   padding: 0;
+}
+
+header#navbar #navbar-collapse ul.navbar-nav::before,
+header#navbar #navbar-collapse ul.navbar-nav::after {
+   content: none;
+}
+
+header#navbar #navbar-collapse ul.navbar-nav > li {
+   background: transparent !important;
+   border: 0 !important;
+   border-radius: 0 !important;
+   box-shadow: none !important;
+   float: none;
+   margin: 0 !important;
+   position: relative;
+}
+
+header#navbar #navbar-collapse .navbar-text {
+   background: transparent !important;
+   color: var(--rvt-color-black-500) !important;
+   cursor: pointer;
+   display: inline-flex;
+   align-items: center;
+   float: none;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-14);
+   font-weight: var(--rvt-font-weight-regular);
+   line-height: 1.5;
+   margin: 0;
+   padding: 0;
+}
+
+header#navbar #navbar-collapse :is(.navbar-text:hover, li.open > .navbar-text) {
+   color: var(--rvt-color-blue-500) !important;
+   outline: .125rem solid var(--rvt-color-blue-400);
+   outline-offset: .125rem;
+}
+
+/* carets -> Rivet's chevron-down at 10px */
+header#navbar .caret {
+   background: currentColor;
+   border: 0;
+   height: .625rem;
+   margin-left: .25rem;
+   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 12.1.6 4.7l1.4-1.4 6 6 6-6 1.4 1.4L8 12.1Z'/%3E%3C/svg%3E") center / contain no-repeat;
+   vertical-align: middle;
+   width: .625rem;
+}
+
+/* menu dropdowns -> Rivet dropdown */
+header#navbar #navbar-collapse .dropdown-menu {
+   background-color: var(--rvt-color-white-base) !important;
+   border: 0 !important;
+   border-radius: var(--rvt-border-radius-md);
+   box-shadow: 0 .25rem .5rem rgba(36, 49, 66, .16) !important;
+   left: 0;
+   margin-top: var(--rvt-spacing-xs);
+   min-width: 12.5rem;
+   padding: var(--rvt-spacing-xs) 0;
+   right: auto;
+   top: 100%;
+   z-index: 1000;
+}
+
+header#navbar #navbar-collapse ul.navbar-nav > li:last-child > .dropdown-menu {
+   left: auto;
+   right: 0;
+}
+
+header#navbar #navbar-collapse .dropdown-menu > li {
+   border: 0 !important;
+}
+
+header#navbar #navbar-collapse .dropdown-menu > li > a {
+   background: transparent !important;
+   color: var(--rvt-color-black-500) !important;
+   font-family: var(--rvt-font-base);
+   font-size: var(--rvt-ts-14);
+   padding: .375rem var(--rvt-spacing-sm);
+   text-decoration: none !important;
+   white-space: nowrap;
+}
+
+header#navbar #navbar-collapse .dropdown-menu > li > a:is(:hover, :focus) {
+   background-color: var(--rvt-color-blue-000) !important;
+   color: var(--rvt-color-blue-500) !important;
+}
+
+header#navbar #navbar-collapse .dropdown-menu > li > a:focus-visible {
+   box-shadow: inset 0 0 0 .125rem var(--rvt-color-blue-500);
+   outline: none;
+}
+
+/* ---- small screens: the Bootstrap 3 toggle (three .icon-bar spans) as Rivet's 2.5rem menu toggle; the opened menu stacks below ---- */
+header#navbar .navbar-toggle {
+   background: transparent !important;
+   border: 0;
+   border-radius: var(--rvt-border-radius-md);
+   grid-area: toggle;
+   margin: 0;
+   padding: .75rem .625rem;
+}
+
+header#navbar .navbar-toggle .icon-bar {
+   background-color: var(--rvt-color-black-500) !important;
+   height: 2px;
+   width: 1.25rem;
+}
+
+@media screen and (max-width: 47.99em) {
+   header#navbar {
+      grid-template-areas:
+         "brand toggle"
+         "util util"
+         "menu menu";
+      grid-template-columns: minmax(0, 1fr) auto;
+   }
+
+   header#navbar #top-navbar-header > div:not(.region) {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+   }
+
+   header#navbar #navbar-collapse ul.navbar-nav {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 0;
+   }
+
+   header#navbar #navbar-collapse ul.navbar-nav > li {
+      border-top: 1px solid var(--rvt-color-black-100) !important;
+   }
+
+   header#navbar #navbar-collapse .navbar-text {
+      display: flex;
+      padding: .5rem 0 .5rem .25rem;
+   }
+
+   header#navbar #navbar-collapse .dropdown-menu {
+      box-shadow: none !important;
+      margin-top: 0;
+      position: static;
+   }
+}
+
+
+/* style-overrides/sites/indianapolis/footer.css */
+/* iu.libguides.com footer (footer.footer: the University Library's #ul-footer columns, then the IU Indianapolis #iu-footer strip) as
+   the guides.libraries.indiana.edu footer (components/footer.css): a full-width crimson band; the library's three columns as
+   `.rvt-footer-resources` (white 14px links, underlined on hover), then `.rvt-footer-base` (a 25% white rule, the white trident
+   and the legal links, 1rem above and below). Content stays inside the 86.25rem header width. */
+footer.footer:has(#ul-footer) {
+   background-color: var(--rvt-color-crimson-500);
+   border: 0;
+   color: var(--rvt-color-white-base);
+   margin: var(--rvt-spacing-xl) 0 0;
+   max-width: none;
+   padding: var(--rvt-spacing-lg) max(var(--rvt-spacing-md), calc((100% - 86.25rem) / 2 + var(--rvt-spacing-md))) 0;
+   width: 100%;
+}
+
+footer.footer:has(#ul-footer) a {
+   color: var(--rvt-color-white-base) !important;
+   text-decoration: none !important;
+}
+
+footer.footer:has(#ul-footer) a:hover {
+   text-decoration: underline !important;
+}
+
+footer.footer:has(#ul-footer) a:focus-visible {
+   outline-color: var(--rvt-color-white-base) !important;
+}
+
+/* ---- the library's columns ---- */
+#ul-footer {
+   background: transparent !important;
+   column-gap: var(--rvt-spacing-lg);
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+   margin: 0;
+   padding: var(--rvt-spacing-xs) 0 var(--rvt-spacing-xl);
+   width: auto;
+}
+
+#ul-footer .footer-column {
+   background: transparent !important;
+   border: 0 !important;
+   color: var(--rvt-color-white-base);
+   float: none;
+   font-size: var(--rvt-ts-14);
+   margin: 0;
+   padding: 0;
+   width: auto;
+}
+
+#ul-footer .footer-column p {
+   margin: 0 0 var(--rvt-spacing-sm);
+}
+
+/* "University Library": the column heading (Rivet's footer heading: 18px bold) */
+#ul-footer #footer-column-1 > p:first-child a {
+   font-size: var(--rvt-ts-18);
+   font-weight: var(--rvt-font-weight-bold);
+}
+
+#ul-footer .footer-column ul {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+}
+
+#ul-footer .footer-column li {
+   margin: 0 0 var(--rvt-spacing-xs);
+}
+
+/* the donate "window" mark is a grey outline drawing; on crimson it reads as white */
+#ul-footer #footer-donate {
+   align-items: center;
+   display: flex;
+}
+
+#ul-footer #footer-donate img {
+   filter: brightness(0) invert(1);
+   height: 1.5rem;
+   margin-right: var(--rvt-spacing-xs);
+   vertical-align: middle;
+   width: auto;
+}
+
+/* social icons (inline white SVGs): Rivet's footer social row is left-aligned, 1rem apart */
+#ul-footer #footer-column-3 > p[style] {
+   padding-left: 0 !important;
+}
+
+/* ---- IU Indianapolis strip -> .rvt-footer-base ---- */
+#iu-footer {
+   background: transparent !important;
+   color: var(--rvt-color-white-base);
+   margin: 0;
+   padding: 0;
+}
+
+#iu-footer > .row {
+   align-items: center;
+   border-top: 1px solid rgba(255, 255, 255, .25);
+   display: flex;
+   flex-wrap: wrap;
+   gap: var(--rvt-spacing-xs) var(--rvt-spacing-sm);
+   justify-content: flex-end;
+   margin: 0;
+   max-width: none !important;        /* the theme: 1200px */
+   padding: var(--rvt-spacing-sm) 0;
+}
+
+#iu-footer > .row::before,
+#iu-footer > .row::after {
+   content: none;
+}
+
+#iu-footer .signature,
+#iu-footer .copyright {
+   color: var(--rvt-color-white-base) !important;
+   float: none;
+   font-size: var(--rvt-ts-14);
+   margin: 0;
+   text-align: right;
+}
+
+/* the IU signature (a dark wordmark background) -> Rivet's white trident, 24px */
+#iu-footer .signature-link {
+   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 34'%3E%3Cpath fill='%23ffffff' d='M18 4.5V7h2v14h-4V2.5h2V0H9v2.5h2V21H7V7h2V4.5H0V7h2v16.6L5.5 27H11v4H9v3h9v-3h-2v-4h5.7l3.3-3.4V7h2V4.5h-9z'/%3E%3C/svg%3E") center / contain no-repeat !important;
+   display: block;
+   height: 1.5rem !important;
+   margin: 0;
+   width: 1.25rem !important;
+}
+
+@media screen and (max-width: 47.99em) {
+   #iu-footer > .row {
+      justify-content: center;
+   }
+
+   #iu-footer .copyright {
+      text-align: center;
+   }
+}
+
+
+
+
+/* style-overrides/sites/east/index.css */
+/* iue.libguides.com (IU East Campus Library) */
+/* style-overrides/sites/east/header.css */
+/* iue.libguides.com header: #custom-header (a campus photo banner, then a grey navbar) becomes one Rivet header bar
+   (sites/_shared/lockup.css): the banner's link becomes the lockup on the left and the navbar's menu sits beside it on the right
+   (menu styling in sites/_shared/nav.css). */
+#custom-header {
+   align-items: center;
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0 var(--rvt-spacing-lg);
+}
+
+#custom-header .header-branding > a {
+   --campus-title: "Campus Library";
+   --campus-subtitle: "Indiana University East";
+}
+
+#custom-header > :is(.header-branding, .header-nav) {
+   background: transparent !important;
+   margin: 0;
+   max-width: none;
+   padding: 0;
+   width: auto;
+}
+
+#custom-header > .header-nav {
+   flex: 1 1 auto;
+}
+
+/* "Campus Library" in the navbar repeats the lockup title */
+#custom-header .navbar-brand {
+   display: none;
+}
+
+/* the toggle button stays at the right of the bar */
+#custom-header .navbar > .container {
+   justify-content: flex-end;
+}
+
+
+/* style-overrides/sites/east/homepage.css */
+/* iue.libguides.com homepage. Layout and components are shared (sites/_shared/homepage.css, components/guide-index.css). */
+
+/* The site has no homepage title or description: the empty <h1> still adds its margins under the breadcrumb */
+body:has(#s-lg-index-cols > #col2):has(#custom-header) #s-lib-public-header-title {
+   display: none;
+}
+
+
+
+
+/* style-overrides/sites/southeast/index.css */
+/* libguides.ius.edu (IU Southeast Library) */
+/* style-overrides/sites/southeast/header.css */
+/* libguides.ius.edu header: the lockup image (header > .header-image > a > img) becomes the Rivet header bar with the lockup
+   (mechanics in sites/_shared/lockup.css). The site has no navigation menu. */
+header > .header-image > a {
+   --campus-title: "Library";
+   --campus-subtitle: "Indiana University Southeast";
+}
+
+
+
+
+/* style-overrides/sites/kokomo/index.css */
+/* iuk.libguides.com (IU Kokomo Library) */
+/* style-overrides/sites/kokomo/header.css */
+/* iuk.libguides.com header: the crimson navbar (header > .header-nav) becomes the Rivet header bar (sites/_shared/lockup.css);
+   its lockup image link (.logo-link) becomes the Rivet lockup; the menu is styled in sites/_shared/nav.css. */
+header .header-nav .logo-link {
+   --campus-title: "Library";
+   --campus-subtitle: "Indiana University Kokomo";
+}
+
+
+
+
+/* style-overrides/sites/law/index.css */
+/* law.indiana.libguides.com (Jerome Hall Law Library, Maurer School of Law) */
+/* style-overrides/sites/law/header.css */
+/* law.indiana.libguides.com header: the photo banner (#s-lib-banner > a > img) becomes the Rivet header bar with the lockup
+   (mechanics in sites/_shared/lockup.css). The site has no navigation menu. */
+#s-lib-banner > a {
+   --campus-title: "Jerome Hall Law Library";
+   --campus-subtitle: "Maurer School of Law";
+}
+
+
+/* style-overrides/sites/law/homepage.css */
+/* law.indiana.libguides.com homepage. Layout and components are shared (sites/_shared/homepage.css, components/guide-index.css). */
+
+/* The site has no homepage title: the empty <h1> still adds its margins above the description */
+body:has(#s-lg-index-cols > #col2):has(#s-lib-banner) #s-lib-public-header-title {
+   display: none;
+}
+
+
+
+
 
 /* style-overrides/components/icons.css */
 /* Icons: Font Awesome 4 glyphs and Springshare's PNG access icons -> real Rivet icons (rivet-icons 3.0.1, https://rivet.iu.edu/icons/).
@@ -20672,7 +21977,7 @@ body:has(#errorcode) > main::after {
 }
 
 .s-lg-icons li:has(> img.s-lg-icon[alt="Resource available without restriction"])::after {
-   content: "public";
+   content: "Public";
 }
 
 

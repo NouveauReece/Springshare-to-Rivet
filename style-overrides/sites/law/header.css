@@ -1,0 +1,6 @@
+/* law.indiana.libguides.com header: the photo banner (#s-lib-banner > a > img) becomes the Rivet header bar with the lockup
+   (mechanics in sites/_shared/lockup.css). The site has no navigation menu. */
+#s-lib-banner > a {
+   --campus-title: "Jerome Hall Law Library";
+   --campus-subtitle: "Maurer School of Law";
+}

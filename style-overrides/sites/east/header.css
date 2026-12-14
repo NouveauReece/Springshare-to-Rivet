@@ -1,0 +1,36 @@
+/* iue.libguides.com header: #custom-header (a campus photo banner, then a grey navbar) becomes one Rivet header bar
+   (sites/_shared/lockup.css): the banner's link becomes the lockup on the left and the navbar's menu sits beside it on the right
+   (menu styling in sites/_shared/nav.css). */
+#custom-header {
+   align-items: center;
+   display: flex;
+   flex-wrap: wrap;
+   gap: 0 var(--rvt-spacing-lg);
+}
+
+#custom-header .header-branding > a {
+   --campus-title: "Campus Library";
+   --campus-subtitle: "Indiana University East";
+}
+
+#custom-header > :is(.header-branding, .header-nav) {
+   background: transparent !important;
+   margin: 0;
+   max-width: none;
+   padding: 0;
+   width: auto;
+}
+
+#custom-header > .header-nav {
+   flex: 1 1 auto;
+}
+
+/* "Campus Library" in the navbar repeats the lockup title */
+#custom-header .navbar-brand {
+   display: none;
+}
+
+/* the toggle button stays at the right of the bar */
+#custom-header .navbar > .container {
+   justify-content: flex-end;
+}

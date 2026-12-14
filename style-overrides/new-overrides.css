@@ -29,5 +29,15 @@
 @import url("components/test-card-feed.css");
 /* @import url("components/test-link-hub.css") */
 
+/* Campus LibGuides sites: shared campus pieces, then one folder per site (each folder's index.css imports its files) */
+@import url("sites/_shared/lockup.css");
+@import url("sites/_shared/homepage.css");
+@import url("sites/_shared/nav.css");
+@import url("sites/indianapolis/index.css");
+@import url("sites/east/index.css");
+@import url("sites/southeast/index.css");
+@import url("sites/kokomo/index.css");
+@import url("sites/law/index.css");
+
 @import url("components/icons.css");
 @import url("components/focus.css");

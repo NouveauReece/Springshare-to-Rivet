@@ -1,0 +1,6 @@
+/* law.indiana.libguides.com homepage. Layout and components are shared (sites/_shared/homepage.css, components/guide-index.css). */
+
+/* The site has no homepage title: the empty <h1> still adds its margins above the description */
+body:has(#s-lg-index-cols > #col2):has(#s-lib-banner) #s-lib-public-header-title {
+   display: none;
+}
